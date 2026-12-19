@@ -1,5 +1,465 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Projects";
+}
+
+<!-- PROJECTS HERO -->
+
+<section class="page-hero projects-hero">
+    <div class="container">
+
+        <h1>Projects</h1>
+
+        <div class="section-divider"></div>
+
+        <p>
+            Our engineering and software projects in industrial
+            automation, IoT and digitalization.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- BREADCRUMB -->
+
+<div class="page-breadcrumb">
+    <div class="container">
+
+        <a asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house-door-fill"></i> Home
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Projects</span>
+
+    </div>
+</div>
+
+
+<section class="projects-page">
+    <div class="container">
+
+        <!-- SEARCH AND FILTERS -->
+
+        <div class="project-filters">
+
+            <div class="project-search">
+                <i class="bi bi-search"></i>
+
+                <input type="search"
+                       id="projectSearch"
+                       class="form-control"
+                       aria-label="Search projects"
+                       placeholder="Search projects (e.g. greenhouse, PLC, IoT...)" />
+            </div>
+
+            <select id="statusFilter"
+                    class="form-select"
+                    aria-label="Filter by status">
+
+                <option value="">All Statuses</option>
+                <option value="development">In Development</option>
+                <option value="concept">Concept</option>
+
+            </select>
+
+            <select id="technologyFilter"
+                    class="form-select"
+                    aria-label="Filter by technology">
+
+                <option value="">All Technologies</option>
+                <option value="plc">PLC</option>
+                <option value="iot">IoT</option>
+                <option value="dotnet">C# / .NET</option>
+
+            </select>
+
+            <select id="categoryFilter"
+                    class="form-select"
+                    aria-label="Filter by category">
+
+                <option value="">All Categories</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="industrial">Industrial</option>
+                <option value="software">Software</option>
+
+            </select>
+
+            <div class="project-view-buttons">
+
+                <button type="button"
+                        id="gridView"
+                        class="view-button active"
+                        aria-label="Grid view"
+                        aria-pressed="true">
+
+                    <i class="bi bi-grid-3x3-gap-fill"></i>
+
+                </button>
+
+                <button type="button"
+                        id="listView"
+                        class="view-button"
+                        aria-label="List view"
+                        aria-pressed="false">
+
+                    <i class="bi bi-list-ul"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURED GREENHOUSE PROJECT -->
+
+        <article class="featured-greenhouse project-filter-item"
+                 data-status="development"
+                 data-technology="plc iot dotnet"
+                 data-category="agriculture">
+
+            <div class="greenhouse-image">
+
+                <img src="~/images/smart-greenhouse.jpg"
+                     alt="Modern commercial greenhouse"
+                     asp-append-version="true" />
+
+                <div class="greenhouse-label">
+                    <i class="bi bi-leaf"></i>
+                    Smart Greenhouse
+                </div>
+
+                <div class="greenhouse-features">
+
+                    <div>
+                        <i class="bi bi-thermometer-half"></i>
+                        <span>Temperature</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-droplet"></i>
+                        <span>Humidity</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-sun"></i>
+                        <span>Lighting</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-moisture"></i>
+                        <span>Irrigation</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-camera-video"></i>
+                        <span>Cameras</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="greenhouse-content">
+
+                <div class="greenhouse-title">
+
+                    <h2>Smart Greenhouse</h2>
+
+                    <span class="project-status status-development">
+                        <i class="bi bi-gear"></i>
+                        In Development
+                    </span>
+
+                </div>
+
+                <p class="greenhouse-subtitle">
+                    Automated greenhouse monitoring and control
+                    with Siemens PLC and web dashboard.
+                </p>
+
+                <p>
+                    A proposed industrial-grade greenhouse solution
+                    for monitoring, control and data analysis of
+                    environmental conditions, with secure remote
+                    access and live visualization.
+                </p>
+
+                <h3>Technical Highlights</h3>
+
+                <div class="technical-highlights">
+
+                    <div>
+                        <i class="bi bi-cpu"></i>
+                        <span>Siemens S7-1214C G2</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-display"></i>
+                        <span>Real-time Monitoring</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-bar-chart"></i>
+                        <span>Trends & Alarms</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-database"></i>
+                        <span>Database</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-camera-video"></i>
+                        <span>Cameras</span>
+                    </div>
+
+                </div>
+
+                <div class="greenhouse-actions">
+
+                    <a asp-controller="Home"
+                       asp-action="Contact"
+                       class="project-primary-button">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <button type="button"
+                            class="dashboard-preview-button"
+                            disabled>
+
+                        <i class="bi bi-lock"></i>
+                        Dashboard Coming Soon
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- OTHER PROJECTS -->
+
+        <div class="project-list" id="projectList">
+
+            <!-- PRODUCTION LINE -->
+
+            <article class="portfolio-card project-filter-item"
+                     data-status="development"
+                     data-technology="plc"
+                     data-category="industrial">
+
+                <div class="portfolio-image">
+
+                    <img src="~/images/food-industry.jpg"
+                         alt="Industrial production equipment"
+                         asp-append-version="true" />
+
+                    <span class="project-status status-development">
+                        In Development
+                    </span>
+
+                </div>
+
+                <div class="portfolio-content">
+
+                    <h3>Production Line Automation</h3>
+
+                    <p>
+                        PLC-based control and monitoring of production
+                        lines with real-time data and operator visualization.
+                    </p>
+
+                    <h4>Technical Highlights</h4>
+
+                    <div class="project-tags">
+                        <span>Siemens PLC</span>
+                        <span>HMI / SCADA</span>
+                        <span>OPC UA</span>
+                        <span>Data Logging</span>
+                    </div>
+
+                    <a asp-controller="Home"
+                       asp-action="Contact"
+                       class="portfolio-link">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- INDUSTRIAL IOT -->
+
+            <article class="portfolio-card project-filter-item"
+                     data-status="concept"
+                     data-technology="iot"
+                     data-category="industrial">
+
+                <div class="portfolio-image">
+
+                    <img src="~/images/water-treatment.jpg"
+                         alt="Industrial pumps and monitoring equipment"
+                         asp-append-version="true" />
+
+                    <span class="project-status status-concept">
+                        Concept
+                    </span>
+
+                </div>
+
+                <div class="portfolio-content">
+
+                    <h3>Industrial IoT Monitoring</h3>
+
+                    <p>
+                        Remote monitoring of industrial equipment
+                        with IoT data collection, cloud-ready
+                        architecture and analytics.
+                    </p>
+
+                    <h4>Technical Highlights</h4>
+
+                    <div class="project-tags">
+                        <span>IoT Sensors</span>
+                        <span>Remote Monitoring</span>
+                        <span>Analytics</span>
+                        <span>Alerts</span>
+                    </div>
+
+                    <a asp-controller="Home"
+                       asp-action="Contact"
+                       class="portfolio-link">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- CUSTOM SOFTWARE -->
+
+            <article class="portfolio-card project-filter-item"
+                     data-status="development"
+                     data-technology="dotnet"
+                     data-category="software">
+
+                <div class="portfolio-image software-project-image">
+
+                    <i class="bi bi-code-slash"></i>
+                    <strong>C# / .NET</strong>
+
+                    <span class="project-status status-development">
+                        In Development
+                    </span>
+
+                </div>
+
+                <div class="portfolio-content">
+
+                    <h3>Custom .NET Software</h3>
+
+                    <p>
+                        Tailored business and industrial software
+                        solutions built with C# and ASP.NET Core.
+                    </p>
+
+                    <h4>Technical Highlights</h4>
+
+                    <div class="project-tags">
+                        <span>C# / ASP.NET Core</span>
+                        <span>Web Applications</span>
+                        <span>Databases</span>
+                        <span>APIs</span>
+                    </div>
+
+                    <a asp-controller="Home"
+                       asp-action="Contact"
+                       class="portfolio-link">
+
+                        Learn More
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- EMPTY SEARCH RESULTS -->
+
+        <div id="noProjects" class="no-projects" hidden>
+
+            <i class="bi bi-search"></i>
+
+            <h3>No projects found</h3>
+
+            <p>Try changing your search or filter selections.</p>
+
+            <button type="button"
+                    id="resetFilters"
+                    class="project-primary-button">
+
+                Reset Filters
+
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT BANNER -->
+
+<section class="contact-banner">
+    <div class="container">
+
+        <div class="contact-banner-content">
+
+            <div>
+                <h2>Have a project in mind?</h2>
+
+                <p>
+                    Discover how automation and software
+                    can improve your business.
+                </p>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Contact"
+               class="btn-primary-custom">
+
+                <i class="bi bi-envelope"></i>
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+@section Scripts {
+    <script src="~/js/projects.js"
+            asp-append-version="true"></script>
 }

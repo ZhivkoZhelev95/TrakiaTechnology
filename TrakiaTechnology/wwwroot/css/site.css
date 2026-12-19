@@ -1082,3 +1082,505 @@ h1, h2, h3, h4, h5 {
         padding: 12px;
     }
 }
+/* =========================
+   PROJECTS HERO
+========================= */
+
+.projects-hero {
+    background-image: linear-gradient( 90deg, rgba(7, 24, 42, 0.96) 0%, rgba(7, 24, 42, 0.65) 45%, rgba(7, 24, 42, 0.10) 100% ), url('/images/control-systems.jpg');
+}
+
+.projects-page {
+    padding: 25px 0 40px;
+    background-color: #f1f5f9;
+}
+
+
+/* =========================
+   PROJECT FILTERS
+========================= */
+
+.project-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.project-search {
+    position: relative;
+    flex: 2;
+}
+
+    .project-search i {
+        position: absolute;
+        top: 50%;
+        left: 14px;
+        transform: translateY(-50%);
+        color: #64748b;
+    }
+
+    .project-search input {
+        padding-left: 40px;
+    }
+
+.project-filters .form-select {
+    flex: 1;
+    width: auto;
+}
+
+.project-filters .form-control,
+.project-filters .form-select {
+    min-height: 42px;
+    border-color: #cbd5e1;
+    font-size: 14px;
+}
+
+.project-view-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.view-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #0b2035;
+    font-size: 20px;
+}
+
+    .view-button.active {
+        background-color: #0866b5;
+        border-color: #0866b5;
+        color: #ffffff;
+    }
+
+
+/* =========================
+   FEATURED GREENHOUSE
+========================= */
+
+.featured-greenhouse {
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    gap: 25px;
+    padding: 8px;
+    margin-bottom: 25px;
+    border: 1px solid #d5dee7;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.greenhouse-image {
+    position: relative;
+    min-height: 285px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+    .greenhouse-image > img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.greenhouse-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    background-color: #187b13;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.greenhouse-features {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+    padding: 12px 5px;
+    background-color: rgba(7, 24, 42, 0.85);
+    color: #ffffff;
+}
+
+    .greenhouse-features div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .greenhouse-features i {
+        font-size: 23px;
+    }
+
+    .greenhouse-features span {
+        font-size: 11px;
+    }
+
+.greenhouse-content {
+    padding: 12px 15px 15px 0;
+}
+
+.greenhouse-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .greenhouse-title h2 {
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--primary-navy);
+        margin: 0;
+    }
+
+.greenhouse-subtitle {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.greenhouse-content p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.greenhouse-content h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   PROJECT STATUSES
+========================= */
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-development {
+    background-color: #0866b5;
+}
+
+.status-concept {
+    background-color: #6941a5;
+}
+
+
+/* =========================
+   TECHNICAL HIGHLIGHTS
+========================= */
+
+.technical-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+    .technical-highlights div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .technical-highlights i {
+        font-size: 24px;
+        color: #087eb9;
+    }
+
+.greenhouse-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.project-primary-button,
+.dashboard-preview-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project-primary-button {
+    border: 1px solid #0866b5;
+    background-color: #0866b5;
+    color: #ffffff;
+}
+
+    .project-primary-button:hover {
+        background-color: #064e8c;
+        color: #ffffff;
+    }
+
+.dashboard-preview-button {
+    border: 1px solid #cbd5e1;
+    background-color: #edf2f7;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   PROJECT CARDS
+========================= */
+
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    padding: 7px;
+    border: 1px solid #d5dee7;
+    border-radius: 10px;
+    background-color: #ffffff;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+    .portfolio-card:hover {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    }
+
+.portfolio-image {
+    position: relative;
+    height: 155px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+    .portfolio-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .portfolio-image .project-status {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+.portfolio-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 10px 10px;
+}
+
+    .portfolio-content h3 {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--primary-navy);
+        margin-bottom: 8px;
+    }
+
+    .portfolio-content p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .portfolio-content h4 {
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+    .project-tags span {
+        padding: 5px 8px;
+        border-radius: 4px;
+        background-color: #e1edf6;
+        color: #173c5e;
+        font-size: 11px;
+    }
+
+.portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    color: #0866b5;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+    .portfolio-link:hover {
+        color: #064e8c;
+    }
+
+
+/* SOFTWARE PROJECT IMAGE */
+
+.software-project-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #0b2035, #43318c);
+    color: #ffffff;
+}
+
+    .software-project-image > i {
+        font-size: 55px;
+    }
+
+    .software-project-image > strong {
+        font-size: 30px;
+    }
+
+
+/* =========================
+   LIST VIEW
+========================= */
+
+.project-list.list-view {
+    grid-template-columns: 1fr;
+}
+
+    .project-list.list-view .portfolio-card {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .project-list.list-view .portfolio-image {
+        width: 32%;
+        height: auto;
+        min-height: 190px;
+        flex-shrink: 0;
+    }
+
+
+/* =========================
+   EMPTY RESULTS
+========================= */
+
+.no-projects {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+    .no-projects > i {
+        display: block;
+        font-size: 45px;
+        color: #087eb9;
+        margin-bottom: 15px;
+    }
+
+.projects-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   PROJECTS RESPONSIVE
+========================= */
+
+@media (max-width: 1199px) {
+
+    .project-filters {
+        flex-wrap: wrap;
+    }
+
+    .project-search {
+        flex: 1 1 100%;
+    }
+
+    .greenhouse-title h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .featured-greenhouse {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .greenhouse-content {
+        padding: 15px;
+    }
+
+    .greenhouse-image {
+        min-height: 300px;
+    }
+
+    .project-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+
+    .project-list {
+        grid-template-columns: 1fr;
+    }
+
+    .project-filters .form-select {
+        flex: 1 1 100%;
+    }
+
+    .greenhouse-image {
+        min-height: 240px;
+    }
+
+    .greenhouse-features span {
+        font-size: 10px;
+    }
+
+    .greenhouse-actions > * {
+        width: 100%;
+    }
+
+    .project-list.list-view .portfolio-card {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .project-list.list-view .portfolio-image {
+        width: 100%;
+        height: 155px;
+        min-height: 0;
+    }
+}
