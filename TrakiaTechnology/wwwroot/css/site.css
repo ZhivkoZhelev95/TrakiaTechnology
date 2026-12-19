@@ -1584,3 +1584,316 @@ h1, h2, h3, h4, h5 {
         min-height: 0;
     }
 }
+/* =========================
+   TECHNOLOGY HERO
+========================= */
+
+.technology-hero {
+    background-image: linear-gradient( 90deg, rgba(7, 24, 42, 0.96) 0%, rgba(7, 24, 42, 0.70) 45%, rgba(7, 24, 42, 0.10) 100% ), url('/images/control-systems.jpg');
+}
+
+    .technology-hero h1 {
+        font-size: clamp(32px, 3.5vw, 48px);
+        line-height: 1.15;
+    }
+
+
+/* =========================
+   TECHNOLOGY SECTION
+========================= */
+
+.technology-section {
+    padding: 35px 0 45px;
+    background-color: #ffffff;
+}
+
+.technology-section-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primary-navy, #0b2035);
+    margin-bottom: 12px;
+}
+
+.technology-section .section-divider {
+    background-color: #159bd7;
+}
+
+.technology-intro {
+    max-width: 850px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #243648;
+    margin: 15px 0 25px;
+}
+
+
+/* =========================
+   TECHNOLOGY CARDS
+========================= */
+
+.technology-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    height: 100%;
+    min-height: 195px;
+    padding: 20px 15px;
+    border: 1px solid #e3ebf2;
+    border-radius: 8px;
+    background: linear-gradient( 135deg, #f6f9fc, #edf3f8 );
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .technology-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+.technology-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 65px;
+    min-height: 80px;
+    color: #087eb9;
+}
+
+    .technology-icon i {
+        font-size: 48px;
+    }
+
+.technology-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+    .technology-card-content h3 {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary-navy, #0b2035);
+        margin-bottom: 10px;
+    }
+
+    .technology-card-content p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #243648;
+        margin: 0;
+    }
+
+
+/* C# / .NET ICON */
+
+.dotnet-icon {
+    flex-direction: column;
+    gap: 0;
+    color: #68217a;
+}
+
+    .dotnet-icon strong {
+        font-size: 40px;
+        line-height: 1.2;
+        font-weight: 800;
+    }
+
+    .dotnet-icon span {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+
+/* =========================
+   ARCHITECTURE PANEL
+========================= */
+
+.architecture-panel {
+    height: 100%;
+    padding-left: 22px;
+    border-left: 1px solid #dce5ed;
+}
+
+    .architecture-panel h2 {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary-navy, #0b2035);
+    }
+
+    .architecture-panel > p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 15px 0 20px;
+    }
+
+.architecture-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.architecture-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.architecture-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border: 2px solid #087eb9;
+    border-radius: 8px;
+    background-color: #edf6fc;
+    color: #087eb9;
+}
+
+    .architecture-icon i {
+        font-size: 30px;
+    }
+
+.architecture-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-height: 58px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: #e1edf6;
+}
+
+    .architecture-label strong {
+        font-size: 13px;
+        color: #0b2035;
+    }
+
+    .architecture-label span {
+        font-size: 11px;
+        color: #334155;
+        margin-top: 3px;
+    }
+
+.architecture-arrow {
+    width: 58px;
+    text-align: center;
+    color: #087eb9;
+    font-size: 20px;
+    padding: 3px 0;
+}
+
+
+/* =========================
+   TECHNOLOGY BANNER
+========================= */
+
+.technology-banner {
+    padding: 30px 0;
+    background-image: linear-gradient( 90deg, rgba(7, 24, 42, 0.98), rgba(7, 24, 42, 0.75) ), url('/images/smart-greenhouse.jpg');
+    background-position: center;
+    background-size: cover;
+    color: #ffffff;
+}
+
+.technology-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.technology-banner-text {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+    .technology-banner-text > i {
+        font-size: 48px;
+        color: #38bdf8;
+    }
+
+.technology-banner h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.technology-banner p {
+    font-size: 15px;
+    margin: 0;
+}
+
+.technology-banner .project-primary-button {
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   TECHNOLOGY RESPONSIVE
+========================= */
+
+@media (max-width: 1199px) {
+
+    .technology-card {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .technology-icon {
+        min-height: 60px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .architecture-panel {
+        border-left: none;
+        border-top: 1px solid #dce5ed;
+        padding: 25px 0 0;
+    }
+
+    .architecture-flow {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .technology-card {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .technology-section-title {
+        font-size: 28px;
+    }
+
+    .technology-card {
+        min-height: 160px;
+    }
+
+    .technology-banner-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .technology-banner-text {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+        .technology-banner-text > i {
+            font-size: 32px;
+        }
+
+    .technology-banner h2 {
+        font-size: 23px;
+    }
+
+    .technology-banner .project-primary-button {
+        width: 100%;
+    }
+}
