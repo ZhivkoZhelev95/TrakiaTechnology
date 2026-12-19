@@ -1,5 +1,280 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Our Services";
 }
+
+<!-- SERVICES HERO -->
+
+<section class="page-hero services-hero">
+    <div class="container">
+
+        <h1>Our Services</h1>
+
+        <div class="section-divider"></div>
+
+        <p>
+            Engineering and technology solutions for industrial automation,
+            intelligent monitoring and custom software.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- BREADCRUMB -->
+
+<div class="page-breadcrumb">
+    <div class="container">
+
+        <a asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house-door-fill"></i> Home
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Services</span>
+
+    </div>
+</div>
+
+
+<!-- SERVICES SECTION -->
+
+<section class="company-services">
+    <div class="container">
+
+        <div class="services-heading">
+
+            <div>
+                <h2>Proposed Services</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="services-notice">
+                <i class="bi bi-info-circle"></i>
+
+                <span>
+                    These offerings are proposed and will be
+                    provided once formally approved.
+                </span>
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- INDUSTRIAL AUTOMATION -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="company-service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-card-heading">
+                            <i class="bi bi-gear-wide-connected"></i>
+                            <h3>Industrial Automation</h3>
+                        </div>
+
+                        <p>
+                            Design and implementation of automation
+                            solutions to improve efficiency, reliability
+                            and safety in industrial processes.
+                        </p>
+
+                    </div>
+
+                    <img src="~/images/food-industry.jpg"
+                         alt="Industrial processing equipment"
+                         asp-append-version="true" />
+
+                </article>
+
+            </div>
+
+
+            <!-- PLC INTEGRATION -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="company-service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-card-heading">
+                            <i class="bi bi-cpu"></i>
+                            <h3>PLC Integration</h3>
+                        </div>
+
+                        <p>
+                            Integration, programming and commissioning
+                            of PLC systems for control, monitoring
+                            and process optimization.
+                        </p>
+
+                    </div>
+
+                    <img src="~/images/control-systems.jpg"
+                         alt="Industrial PLC control cabinet"
+                         asp-append-version="true" />
+
+                </article>
+
+            </div>
+
+
+            <!-- IOT AND REMOTE MONITORING -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="company-service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-card-heading">
+                            <i class="bi bi-broadcast"></i>
+                            <h3>IoT & Remote Monitoring</h3>
+                        </div>
+
+                        <p>
+                            Connected solutions for real-time data
+                            collection, visualization and remote
+                            monitoring of equipment and processes.
+                        </p>
+
+                    </div>
+
+                    <img src="~/images/hero-industrial.jpg"
+                         alt="Industrial monitoring and control equipment"
+                         asp-append-version="true" />
+
+                </article>
+
+            </div>
+
+
+            <!-- CUSTOM SOFTWARE -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="company-service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-card-heading">
+                            <i class="bi bi-code-slash"></i>
+                            <h3>Custom C# / .NET Software</h3>
+                        </div>
+
+                        <p>
+                            Tailored business and industrial applications
+                            using C# and ASP.NET Core, including web,
+                            cloud and integration solutions.
+                        </p>
+
+                    </div>
+
+                    <div class="service-card-illustration">
+                        <i class="bi bi-code-square"></i>
+                        <span>.NET</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- ENGINEERING -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="company-service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-card-heading">
+                            <i class="bi bi-tools"></i>
+                            <h3>Engineering</h3>
+                        </div>
+
+                        <p>
+                            Engineering support for automation and
+                            control systems, including analysis, design,
+                            configuration and commissioning.
+                        </p>
+
+                    </div>
+
+                    <img src="~/images/water-treatment.jpg"
+                         alt="Industrial engineering equipment"
+                         asp-append-version="true" />
+
+                </article>
+
+            </div>
+
+
+            <!-- TECHNOLOGY SOLUTIONS -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="company-service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-card-heading">
+                            <i class="bi bi-layers"></i>
+                            <h3>Technology Solutions</h3>
+                        </div>
+
+                        <p>
+                            End-to-end technology solutions combining
+                            automation, software, connectivity and
+                            data to deliver practical, scalable results.
+                        </p>
+
+                    </div>
+
+                    <img src="~/images/smart-greenhouse.jpg"
+                         alt="Modern greenhouse technology"
+                         asp-append-version="true" />
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT BANNER -->
+
+<section class="contact-banner">
+    <div class="container">
+
+        <div class="contact-banner-content">
+
+            <div>
+                <h2>Have a project in mind?</h2>
+
+                <p>
+                    Let's discuss your requirements and explore
+                    the right solution together.
+                </p>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Contact"
+               class="btn-primary-custom">
+
+                <i class="bi bi-envelope"></i>
+                Get in Touch
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+</section>

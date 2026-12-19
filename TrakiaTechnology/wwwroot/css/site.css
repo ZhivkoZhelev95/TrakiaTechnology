@@ -854,3 +854,231 @@ h1, h2, h3, h4, h5 {
         padding: 20px;
     }
 }
+/* =========================
+   SERVICES HERO
+========================= */
+
+.services-hero {
+    background-image: linear-gradient( 90deg, rgba(7, 24, 42, 0.96) 0%, rgba(7, 24, 42, 0.70) 45%, rgba(7, 24, 42, 0.10) 100% ), url('/images/control-systems.jpg');
+}
+
+
+/* =========================
+   SHARED BREADCRUMB
+========================= */
+
+.page-breadcrumb {
+    padding: 14px 0;
+    background-color: #edf2f7;
+    font-size: 14px;
+}
+
+    .page-breadcrumb .container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .page-breadcrumb a {
+        color: #0b2035;
+        text-decoration: none;
+    }
+
+        .page-breadcrumb a:hover {
+            color: #087eb9;
+        }
+
+    .page-breadcrumb span {
+        color: #087eb9;
+        font-weight: 700;
+    }
+
+    .page-breadcrumb .bi-chevron-right {
+        font-size: 11px;
+    }
+
+
+/* =========================
+   COMPANY SERVICES
+========================= */
+
+.company-services {
+    padding: 30px 0 45px;
+}
+
+.services-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+    .services-heading h2 {
+        font-size: 34px;
+        font-weight: 800;
+        color: var(--primary-navy);
+    }
+
+    .services-heading .section-divider {
+        background-color: #159bd7;
+    }
+
+.services-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    background-color: #e1effa;
+    color: #0b2035;
+    font-size: 14px;
+}
+
+    .services-notice i {
+        color: #087eb9;
+        font-size: 24px;
+    }
+
+
+/* =========================
+   SERVICE CARDS
+========================= */
+
+.company-service-card {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    min-height: 215px;
+    overflow: hidden;
+    border: 1px solid #dce5ed;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .company-service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    }
+
+.service-card-body {
+    position: relative;
+    z-index: 1;
+    width: 70%;
+    padding: 20px 15px 20px 20px;
+}
+
+.service-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+    .service-card-heading i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        background-color: #e1effa;
+        color: #087eb9;
+        font-size: 26px;
+    }
+
+    .service-card-heading h3 {
+        color: var(--primary-navy);
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+.service-card-body p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    color: #243648;
+}
+
+.company-service-card > img,
+.service-card-illustration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 35%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon( 25% 0, 100% 0, 100% 100%, 0 100% );
+}
+
+
+/* SOFTWARE ILLUSTRATION */
+
+.service-card-illustration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-left: 15px;
+    background: linear-gradient( 135deg, #0b2035, #43318c );
+    color: #ffffff;
+}
+
+    .service-card-illustration i {
+        font-size: 42px;
+    }
+
+    .service-card-illustration span {
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+
+/* =========================
+   SERVICES RESPONSIVE
+========================= */
+
+@media (max-width: 991px) {
+
+    .services-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .services-heading h2 {
+        font-size: 28px;
+    }
+
+    .company-service-card {
+        min-height: 220px;
+    }
+
+    .service-card-body {
+        width: 72%;
+        padding: 18px 12px 18px 15px;
+    }
+
+    .service-card-heading h3 {
+        font-size: 17px;
+    }
+
+    .service-card-heading i {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .services-notice {
+        padding: 12px;
+    }
+}
