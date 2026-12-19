@@ -1,8 +1,251 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- HERO SECTION -->
+
+<section class="home-hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <span class="hero-label">
+                TRAKIA TECHNOLOGY 2026
+            </span>
+
+            <h1>
+                Industrial Automation
+                <br />
+                &amp; Control Solutions
+            </h1>
+
+            <h2>
+                Design · Engineering · Integration · Commissioning
+            </h2>
+
+            <div class="hero-divider"></div>
+
+            <p>
+                Engineering and technology solutions
+                for industrial, energy and agricultural projects.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a asp-controller="Home"
+                   asp-action="Services"
+                   class="btn-primary-custom">
+
+                    Our Services
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Contact"
+                   class="btn-outline-custom">
+
+                    Contact Us
+                    <i class="bi bi-envelope"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SERVICES STRIP -->
+
+<section class="services-strip">
+    <div class="container">
+        <div class="row g-0">
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <a asp-action="Services" class="service-item">
+                    <i class="bi bi-gear"></i>
+                    <span>PLC &amp; SCADA<br />Automation</span>
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <a asp-action="Services" class="service-item">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Instrumentation<br />&amp; Process Control</span>
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <a asp-action="Services" class="service-item">
+                    <i class="bi bi-display"></i>
+                    <span>HMI &amp;<br />Control Systems</span>
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <a asp-action="Services" class="service-item">
+                    <i class="bi bi-broadcast"></i>
+                    <span>IIoT &amp; Remote<br />Monitoring</span>
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <a asp-action="Services" class="service-item">
+                    <i class="bi bi-cone-striped"></i>
+                    <span>Engineering &amp;<br />Commissioning</span>
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <a asp-action="Services" class="service-item">
+                    <i class="bi bi-tools"></i>
+                    <span>Service &amp;<br />Maintenance</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section class="featured-projects">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Projects &amp; Solutions</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Projects"
+               class="view-all-link">
+
+                View All Projects
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <a asp-action="Projects" class="project-card">
+
+                    <img src="~/images/food-industry.jpg"
+                         alt="Industrial food processing equipment"
+                         loading="lazy" />
+
+                    <div class="project-card-content">
+
+                        <h3>Process Automation</h3>
+
+                        <p>PLC, SCADA &amp; Data Logging</p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <a asp-action="Projects" class="project-card">
+
+                    <img src="~/images/water-treatment.jpg"
+                         alt="Water treatment facility"
+                         loading="lazy" />
+
+                    <div class="project-card-content">
+
+                        <h3>Water Treatment</h3>
+
+                        <p>Automation &amp; Remote Control</p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <a asp-action="Projects" class="project-card">
+
+                    <img src="~/images/smart-greenhouse.jpg"
+                         alt="Modern automated greenhouse"
+                         loading="lazy" />
+
+                    <div class="project-card-content">
+
+                        <h3>Smart Greenhouse</h3>
+
+                        <p>Climate, Irrigation &amp; Monitoring</p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <a asp-action="Projects" class="project-card">
+
+                    <img src="~/images/control-systems.jpg"
+                         alt="Industrial control cabinets"
+                         loading="lazy" />
+
+                    <div class="project-card-content">
+
+                        <h3>Industrial Control Systems</h3>
+
+                        <p>Design &amp; Integration</p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT BANNER -->
+
+<section class="contact-banner">
+    <div class="container">
+
+        <div class="contact-banner-content">
+
+            <div>
+                <h2>Have a project in mind?</h2>
+
+                <p>
+                    Let's discuss your requirements and
+                    explore the right solution together.
+                </p>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Contact"
+               class="btn-primary-custom">
+
+                <i class="bi bi-envelope"></i>
+                Get in Touch
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
