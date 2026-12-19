@@ -1897,3 +1897,304 @@ h1, h2, h3, h4, h5 {
         width: 100%;
     }
 }
+/* =========================
+   CONTACT HERO
+========================= */
+
+.contact-hero {
+    background-image: linear-gradient( 90deg, rgba(7, 24, 42, 0.96) 0%, rgba(7, 24, 42, 0.70) 45%, rgba(7, 24, 42, 0.10) 100% ), url('/images/hero-industrial.jpg');
+}
+
+
+/* =========================
+   CONTACT PAGE
+========================= */
+
+.contact-page {
+    padding: 35px 0 45px;
+    background-color: #f1f5f9;
+}
+
+.contact-information,
+.contact-form-panel {
+    height: 100%;
+    padding: 28px;
+    border: 1px solid #dce5ed;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+    .contact-information h2,
+    .contact-form-panel h2 {
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--primary-navy, #0b2035);
+        margin-bottom: 12px;
+    }
+
+.contact-page .section-divider {
+    background-color: #159bd7;
+}
+
+.contact-intro {
+    margin: 15px 0 25px;
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CONTACT INFORMATION
+========================= */
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e3ebf2;
+}
+
+.contact-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    background-color: #e1effa;
+    color: #087eb9;
+    font-size: 25px;
+}
+
+.contact-info-item h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-navy, #0b2035);
+    margin-bottom: 7px;
+}
+
+.contact-info-item p {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-info-item a {
+    color: #0866b5;
+    text-decoration: none;
+}
+
+    .contact-info-item a:hover {
+        text-decoration: underline;
+    }
+
+
+/* =========================
+   COMPANY REGISTRATION
+========================= */
+
+.contact-registration {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+    background-color: #e8f3fa;
+}
+
+    .contact-registration > i {
+        font-size: 30px;
+        color: #087eb9;
+    }
+
+    .contact-registration h3 {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0b2035;
+        margin-bottom: 8px;
+    }
+
+    .contact-registration p {
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.contact-form-panel .form-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b2035;
+    margin-bottom: 8px;
+}
+
+.contact-form-panel .form-control,
+.contact-form-panel .form-select {
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    font-size: 14px;
+}
+
+.contact-form-panel textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-form-panel .form-control:focus,
+.contact-form-panel .form-select:focus {
+    border-color: #087eb9;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(8, 126, 185, 0.12);
+}
+
+.contact-form-panel .text-danger {
+    font-size: 13px;
+}
+
+.contact-form-panel .input-validation-error {
+    border-color: #dc3545;
+}
+
+.contact-preview-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    margin-bottom: 22px;
+    border-radius: 6px;
+    background-color: #e1effa;
+    color: #173c5e;
+    font-size: 13px;
+}
+
+    .contact-preview-notice i {
+        font-size: 20px;
+        color: #087eb9;
+    }
+
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.contact-form-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+    .contact-form-bottom > span {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+.contact-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0866b5;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+    .contact-submit-button:hover {
+        background-color: #064e8c;
+    }
+
+
+/* =========================
+   LOCATION BANNER
+========================= */
+
+.contact-location {
+    padding: 30px 0;
+    background: linear-gradient( 110deg, #0b2035, #124875 );
+    color: #ffffff;
+}
+
+.contact-location-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+    .contact-location-content > i {
+        font-size: 55px;
+        color: #54bde9;
+    }
+
+    .contact-location-content > div {
+        flex: 1;
+    }
+
+    .contact-location-content h2 {
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .contact-location-content p {
+        font-size: 15px;
+        margin: 0;
+    }
+
+
+/* =========================
+   CONTACT RESPONSIVE
+========================= */
+
+@media (max-width: 576px) {
+
+    .contact-information,
+    .contact-form-panel {
+        padding: 20px;
+    }
+
+        .contact-information h2,
+        .contact-form-panel h2 {
+            font-size: 26px;
+        }
+
+    .contact-form-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-submit-button {
+        width: 100%;
+    }
+
+    .contact-location-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+        .contact-location-content > i {
+            font-size: 40px;
+        }
+
+        .contact-location-content .project-primary-button {
+            width: 100%;
+        }
+}

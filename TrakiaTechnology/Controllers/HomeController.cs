@@ -31,9 +31,27 @@ namespace TrakiaTechnology.Controllers
             return View();
         }
 
+        [HttpGet]
         public IActionResult Contact()
         {
-            return View();
+            return View(new ContactViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Contact(ContactViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            ModelState.AddModelError(
+                string.Empty,
+                "The contact form is currently in preview mode. " +
+                "Your message has not been sent.");
+
+            return View(model);
         }
 
         public IActionResult Privacy()

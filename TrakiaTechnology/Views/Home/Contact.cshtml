@@ -1,5 +1,438 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model TrakiaTechnology.Models.ContactViewModel
+
 @{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- CONTACT HERO -->
+
+<section class="page-hero contact-hero">
+    <div class="container">
+
+        <h1>Contact Us</h1>
+
+        <div class="section-divider"></div>
+
+        <p>
+            Let's discuss your automation, engineering
+            and software requirements.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- BREADCRUMB -->
+
+<div class="page-breadcrumb">
+    <div class="container">
+
+        <a asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house-door-fill"></i> Home
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>Contact</span>
+
+    </div>
+</div>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-page">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="col-lg-5">
+
+                <div class="contact-information">
+
+                    <h2>Get in Touch</h2>
+
+                    <div class="section-divider"></div>
+
+                    <p class="contact-intro">
+                        Whether you are planning a new automation
+                        project, looking for custom software or
+                        exploring technology solutions, we would
+                        be happy to discuss your requirements.
+                    </p>
+
+
+                    <!-- COMPANY -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Company</h3>
+
+                            <p>Trakia Technology 2026 Ltd.</p>
+
+                            <p>Тракия Текнолъджи 2026 ЕООД</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTERED OFFICE -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Registered Office</h3>
+
+                            <p>ul. "12", No. 13</p>
+
+                            <p>Mihaylovo 6051, Bulgaria</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Email</h3>
+
+                            <p>Contact details coming soon.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Telephone</h3>
+
+                            <p>Contact details coming soon.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPANY REGISTRATION -->
+
+                    <div class="contact-registration">
+
+                        <i class="bi bi-patch-check-fill"></i>
+
+                        <div>
+
+                            <h3>Registered Bulgarian Company</h3>
+
+                            <p>UIC / EIK: 208968638</p>
+
+                            <p>Established: 20 October 2026</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="col-lg-7">
+
+                <div class="contact-form-panel">
+
+                    <h2>Send Us a Message</h2>
+
+                    <div class="section-divider"></div>
+
+                    <p class="contact-intro">
+                        Tell us about your project or inquiry.
+                    </p>
+
+                    <div class="contact-preview-notice">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <span>
+                            Website preview — email delivery
+                            is not yet enabled.
+                        </span>
+
+                    </div>
+
+                    <form asp-controller="Home"
+                          asp-action="Contact"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- FULL NAME -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="FullName"
+                                       class="form-label">
+                                    Full Name *
+                                </label>
+
+                                <input asp-for="FullName"
+                                       class="form-control"
+                                       autocomplete="name"
+                                       placeholder="Your full name" />
+
+                                <span asp-validation-for="FullName"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- EMAIL -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="Email"
+                                       class="form-label">
+                                    Email Address *
+                                </label>
+
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       autocomplete="email"
+                                       placeholder="Your email address" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- COMPANY -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="Company"
+                                       class="form-label">
+                                    Company
+                                </label>
+
+                                <input asp-for="Company"
+                                       class="form-control"
+                                       autocomplete="organization"
+                                       placeholder="Company name" />
+
+                                <span asp-validation-for="Company"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- PHONE -->
+
+                            <div class="col-md-6">
+
+                                <label asp-for="Phone"
+                                       class="form-label">
+                                    Phone Number
+                                </label>
+
+                                <input asp-for="Phone"
+                                       class="form-control"
+                                       autocomplete="tel"
+                                       placeholder="Your phone number" />
+
+                                <span asp-validation-for="Phone"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- SUBJECT -->
+
+                            <div class="col-12">
+
+                                <label asp-for="Subject"
+                                       class="form-label">
+                                    Subject *
+                                </label>
+
+                                <select asp-for="Subject"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Select a subject
+                                    </option>
+
+                                    <option value="Industrial Automation">
+                                        Industrial Automation
+                                    </option>
+
+                                    <option value="PLC Integration">
+                                        PLC Integration
+                                    </option>
+
+                                    <option value="IoT and Remote Monitoring">
+                                        IoT & Remote Monitoring
+                                    </option>
+
+                                    <option value="Software Development">
+                                        Software Development
+                                    </option>
+
+                                    <option value="Smart Greenhouse">
+                                        Smart Greenhouse
+                                    </option>
+
+                                    <option value="Engineering">
+                                        Engineering
+                                    </option>
+
+                                    <option value="Other">
+                                        Other Inquiry
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="Subject"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- MESSAGE -->
+
+                            <div class="col-12">
+
+                                <label asp-for="Message"
+                                       class="form-label">
+                                    Message *
+                                </label>
+
+                                <textarea asp-for="Message"
+                                          class="form-control"
+                                          rows="5"
+                                          placeholder="Tell us about your project or inquiry...">
+                                </textarea>
+
+                                <span asp-validation-for="Message"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+
+                            <!-- SUBMIT -->
+
+                            <div class="col-12">
+
+                                <div class="contact-form-bottom">
+
+                                    <span>* Required fields</span>
+
+                                    <button type="submit"
+                                            class="contact-submit-button">
+
+                                        <i class="bi bi-send-fill"></i>
+
+                                        Send Message
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- LOCATION BANNER -->
+
+<section class="contact-location">
+    <div class="container">
+
+        <div class="contact-location-content">
+
+            <i class="bi bi-globe-europe-africa"></i>
+
+            <div>
+
+                <h2>Based in Bulgaria</h2>
+
+                <p>
+                    Focused on industrial automation,
+                    engineering and modern technology solutions.
+                </p>
+
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Mihaylovo+6051+Bulgaria"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="project-primary-button">
+
+                <i class="bi bi-geo-alt"></i>
+
+                View Area on Map
+
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }
