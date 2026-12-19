@@ -1,5 +1,260 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "About Us";
 }
+
+<!-- ABOUT HERO -->
+
+<section class="page-hero about-hero">
+    <div class="container">
+
+        <h1>About Us</h1>
+
+        <div class="section-divider"></div>
+
+        <p>
+            A Bulgarian technology startup focused on industrial
+            automation, software solutions and smart engineering projects.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- STORY, MISSION AND VISION -->
+
+<section class="about-story">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <h2>Our Story</h2>
+
+                <div class="section-divider"></div>
+
+                <p>
+                    <strong>Trakia Technology 2026</strong>
+                    is a Bulgarian technology startup, established
+                    in 2026 with the ambition to develop and deliver
+                    modern automation, software and engineering
+                    solutions for industry and smart applications.
+                </p>
+
+                <p>
+                    We combine practical engineering experience
+                    with modern digital technologies to turn ideas
+                    into reliable, efficient and scalable solutions
+                    that create real value.
+                </p>
+
+            </div>
+
+            <div class="col-lg">
+
+                <div class="about-value-card">
+
+                    <i class="bi bi-bullseye"></i>
+
+                    <div>
+                        <h3>Our Mission</h3>
+
+                        <p>
+                            To design, develop and deliver reliable
+                            industrial automation and software solutions
+                            that improve efficiency, control and
+                            sustainability.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg">
+
+                <div class="about-value-card">
+
+                    <i class="bi bi-flag"></i>
+
+                    <div>
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            To be a trusted Bulgarian technology
+                            partner for smart, connected and sustainable
+                            industrial and agricultural solutions.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- REGISTERED COMPANY INFORMATION -->
+
+<section class="company-identity">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-4">
+
+                <div class="identity-heading">
+
+                    <i class="bi bi-building"></i>
+
+                    <h2>Registered<br />Identity</h2>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <dl class="identity-details">
+
+                    <div class="identity-row">
+                        <dt>Public brand</dt>
+                        <dd>Trakia Technology 2026</dd>
+                    </div>
+
+                    <div class="identity-row">
+                        <dt>Registered legal name</dt>
+                        <dd>Тракия Текнолъджи 2026 ЕООД</dd>
+                    </div>
+
+                    <div class="identity-row">
+                        <dt>English legal reference</dt>
+                        <dd>Trakia Technology 2026 Ltd. (EOOD)</dd>
+                    </div>
+
+                    <div class="identity-row">
+                        <dt>UIC / EIK</dt>
+                        <dd>208968638</dd>
+                    </div>
+
+                    <div class="identity-row">
+                        <dt>Registered</dt>
+                        <dd>20 October 2026</dd>
+                    </div>
+
+                    <div class="identity-row">
+                        <dt>Registered office</dt>
+                        <dd>ul. "12", No. 13, Mihaylovo 6051, Bulgaria</dd>
+                    </div>
+
+                </dl>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- AREAS OF EXPERTISE -->
+
+<section class="about-expertise">
+    <div class="container">
+
+        <h2>Our Areas of Expertise</h2>
+
+        <div class="section-divider"></div>
+
+        <p class="expertise-intro">
+            Combining engineering, software development and modern
+            technology to deliver practical industrial solutions.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="expertise-card">
+
+                    <i class="bi bi-gear"></i>
+
+                    <h3>Engineering</h3>
+
+                    <p>
+                        Industrial automation, instrumentation
+                        and control systems.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="expertise-card">
+
+                    <i class="bi bi-code-slash"></i>
+
+                    <h3>Software Development</h3>
+
+                    <p>
+                        C# and .NET applications, web solutions
+                        and system integration.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="expertise-card">
+
+                    <i class="bi bi-diagram-3"></i>
+
+                    <h3>Technology Solutions</h3>
+
+                    <p>
+                        IoT, remote monitoring, connectivity
+                        and intelligent engineering solutions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT BANNER -->
+
+<section class="contact-banner">
+    <div class="container">
+
+        <div class="contact-banner-content">
+
+            <div>
+                <h2>Let's build something together.</h2>
+
+                <p>
+                    Get in touch to discuss your next engineering
+                    or technology project.
+                </p>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Contact"
+               class="btn-primary-custom">
+
+                <i class="bi bi-envelope"></i>
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </div>
+</section>

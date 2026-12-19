@@ -615,3 +615,242 @@ h1, h2, h3, h4, h5 {
         padding: 12px 15px;
     }
 }
+/* =========================
+   SHARED PAGE HERO
+========================= */
+
+.page-hero {
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+    padding: 35px 0;
+    color: #ffffff;
+    background-color: var(--primary-navy);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+    .page-hero h1 {
+        font-size: clamp(36px, 4vw, 52px);
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .page-hero p {
+        max-width: 650px;
+        font-size: 19px;
+        line-height: 1.6;
+        margin-top: 15px;
+        margin-bottom: 0;
+    }
+
+    .page-hero .section-divider {
+        background-color: #159bd7;
+    }
+
+
+/* =========================
+   ABOUT HERO
+========================= */
+
+.about-hero {
+    background-image: linear-gradient( 90deg, rgba(7, 24, 42, 0.96) 0%, rgba(7, 24, 42, 0.75) 45%, rgba(7, 24, 42, 0.10) 100% ), url('/images/control-systems.jpg');
+}
+
+
+/* =========================
+   STORY, MISSION AND VISION
+========================= */
+
+.about-story {
+    padding: 35px 0;
+}
+
+    .about-story h2,
+    .about-expertise h2 {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--primary-navy);
+        margin-bottom: 10px;
+    }
+
+    .about-story .section-divider,
+    .about-expertise .section-divider {
+        background-color: #159bd7;
+        margin-bottom: 18px;
+    }
+
+    .about-story p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+.about-value-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    height: 100%;
+    padding: 25px;
+    border-radius: 8px;
+    background-color: #e8f3fa;
+}
+
+    .about-value-card i {
+        font-size: 40px;
+        color: #087eb9;
+    }
+
+    .about-value-card h3 {
+        font-size: 23px;
+        font-weight: 800;
+        color: var(--primary-navy);
+        margin-bottom: 12px;
+    }
+
+    .about-value-card p {
+        margin-bottom: 0;
+    }
+
+
+/* =========================
+   REGISTERED IDENTITY
+========================= */
+
+.company-identity {
+    padding: 30px 0;
+    background: linear-gradient( 110deg, #0b2035, #124875 );
+    color: #ffffff;
+}
+
+.identity-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+    .identity-heading i {
+        font-size: 65px;
+        color: #54bde9;
+    }
+
+    .identity-heading h2 {
+        font-size: 34px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+.identity-details {
+    margin: 0;
+}
+
+.identity-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 15px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+    .identity-row:last-child {
+        border-bottom: none;
+    }
+
+    .identity-row dt {
+        font-weight: 700;
+    }
+
+    .identity-row dd {
+        margin: 0;
+        color: #e1edf6;
+    }
+
+
+/* =========================
+   AREAS OF EXPERTISE
+========================= */
+
+.about-expertise {
+    padding: 35px 0 45px;
+}
+
+.expertise-intro {
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+.expertise-card {
+    height: 100%;
+    padding: 25px;
+    border: 1px solid #dce5ed;
+    border-radius: 8px;
+    background-color: #f1f5f9;
+    transition: transform 0.2s ease;
+}
+
+    .expertise-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .expertise-card i {
+        display: block;
+        font-size: 38px;
+        color: #087eb9;
+        margin-bottom: 15px;
+    }
+
+    .expertise-card h3 {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--primary-navy);
+    }
+
+    .expertise-card p {
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+
+/* =========================
+   ABOUT RESPONSIVE
+========================= */
+
+@media (max-width: 991px) {
+
+    .identity-heading {
+        margin-bottom: 10px;
+    }
+
+        .identity-heading h2 br {
+            display: none;
+        }
+}
+
+@media (max-width: 576px) {
+
+    .page-hero {
+        min-height: 200px;
+        padding: 30px 0;
+    }
+
+        .page-hero p {
+            font-size: 16px;
+        }
+
+    .identity-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .identity-heading h2 {
+        font-size: 27px;
+    }
+
+    .identity-heading i {
+        font-size: 45px;
+    }
+
+    .about-value-card {
+        padding: 20px;
+    }
+}
