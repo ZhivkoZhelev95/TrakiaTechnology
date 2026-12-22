@@ -1,11 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using TrakiaTechnology.Models;
+using TrakiaTechnology.Services;
 
 namespace TrakiaTechnology.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IEmailService _emailService;
+
+        public HomeController(IEmailService emailService)
+        {
+            _emailService = emailService;
+        }
+
         public IActionResult Index()
         {
             return View();
@@ -39,19 +47,31 @@ namespace TrakiaTechnology.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Contact(ContactViewModel model)
+        public async Task<IActionResult> Contact(
+            ContactViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            ModelState.AddModelError(
-                string.Empty,
-                "The contact form is currently in preview mode. " +
-                "Your message has not been sent.");
+            bool emailSent =
+                await _emailService.SendContactEmailAsync(model);
 
-            return View(model);
+            if (!emailSent)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Unable to send your message. Please try again later.");
+
+                return View(model);
+            }
+
+            TempData["SuccessMessage"] =
+                "Thank you for contacting Trakia Technology. " +
+                "We will get back to you shortly.";
+
+            return RedirectToAction(nameof(Contact));
         }
 
         public IActionResult Privacy()

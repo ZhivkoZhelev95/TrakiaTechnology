@@ -118,7 +118,7 @@
 
                             <h3>Email</h3>
 
-                            <p>Contact details coming soon.</p>
+                            <p><a href="mailto:ganev02@gmail.com">ganev02@gmail.com</a></p>
 
                         </div>
 
@@ -137,7 +137,7 @@
 
                             <h3>Telephone</h3>
 
-                            <p>Contact details coming soon.</p>
+                            <p><a href="tel:+35942919717">+359 42 919 717</a></p>
 
                         </div>
 
@@ -181,16 +181,13 @@
                         Tell us about your project or inquiry.
                     </p>
 
-                    <div class="contact-preview-notice">
-
-                        <i class="bi bi-info-circle"></i>
-
-                        <span>
-                            Website preview — email delivery
-                            is not yet enabled.
-                        </span>
-
-                    </div>
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
 
                     <form asp-controller="Home"
                           asp-action="Contact"
