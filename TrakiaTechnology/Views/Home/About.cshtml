@@ -1,5 +1,10 @@
-﻿@{
-    ViewData["Title"] = "About Us";
+﻿@using System.Globalization
+
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian ? "За нас" : "About Us";
 }
 
 <!-- ABOUT HERO -->
@@ -7,13 +12,16 @@
 <section class="page-hero about-hero">
     <div class="container">
 
-        <h1>About Us</h1>
+        <h1>
+            @(isBulgarian ? "За нас" : "About Us")
+        </h1>
 
         <div class="section-divider"></div>
 
         <p>
-            A Bulgarian technology startup focused on industrial
-            automation, software solutions and smart engineering projects.
+            @(isBulgarian
+                        ? "Българска стартираща технологична компания, специализирана в индустриалната автоматизация, софтуерните решения и интелигентните инженерни проекти."
+                        : "A Bulgarian technology startup focused on industrial automation, software solutions and smart engineering projects.")
         </p>
 
     </div>
@@ -28,23 +36,24 @@
 
             <div class="col-lg-5">
 
-                <h2>Our Story</h2>
+                <h2>
+                    @(isBulgarian ? "Нашата история" : "Our Story")
+                </h2>
 
                 <div class="section-divider"></div>
 
                 <p>
                     <strong>Trakia Technology 2026</strong>
-                    is a Bulgarian technology startup, established
-                    in 2026 with the ambition to develop and deliver
-                    modern automation, software and engineering
-                    solutions for industry and smart applications.
+
+                    @(isBulgarian
+                                        ? "е българска стартираща технологична компания, създадена през 2026 г. с амбицията да разработва и предоставя съвременни решения в областта на автоматизацията, софтуера и инженеринга за индустрията и интелигентните приложения."
+                                        : "is a Bulgarian technology startup, established in 2026 with the ambition to develop and deliver modern automation, software and engineering solutions for industry and smart applications.")
                 </p>
 
                 <p>
-                    We combine practical engineering experience
-                    with modern digital technologies to turn ideas
-                    into reliable, efficient and scalable solutions
-                    that create real value.
+                    @(isBulgarian
+                                        ? "Съчетаваме практически инженерен опит със съвременни цифрови технологии, за да превръщаме идеите в надеждни, ефективни и мащабируеми решения, които създават реална стойност."
+                                        : "We combine practical engineering experience with modern digital technologies to turn ideas into reliable, efficient and scalable solutions that create real value.")
                 </p>
 
             </div>
@@ -56,13 +65,16 @@
                     <i class="bi bi-bullseye"></i>
 
                     <div>
-                        <h3>Our Mission</h3>
+                        <h3>
+                            @(isBulgarian
+                                                        ? "Нашата мисия"
+                                                        : "Our Mission")
+                        </h3>
 
                         <p>
-                            To design, develop and deliver reliable
-                            industrial automation and software solutions
-                            that improve efficiency, control and
-                            sustainability.
+                            @(isBulgarian
+                                                        ? "Да проектираме, разработваме и предоставяме надеждни решения за индустриална автоматизация и софтуер, които подобряват ефективността, управлението и устойчивостта."
+                                                        : "To design, develop and deliver reliable industrial automation and software solutions that improve efficiency, control and sustainability.")
                         </p>
                     </div>
 
@@ -77,12 +89,16 @@
                     <i class="bi bi-flag"></i>
 
                     <div>
-                        <h3>Our Vision</h3>
+                        <h3>
+                            @(isBulgarian
+                                                        ? "Нашата визия"
+                                                        : "Our Vision")
+                        </h3>
 
                         <p>
-                            To be a trusted Bulgarian technology
-                            partner for smart, connected and sustainable
-                            industrial and agricultural solutions.
+                            @(isBulgarian
+                                                        ? "Да бъдем доверен български технологичен партньор в предоставянето на интелигентни, свързани и устойчиви решения за индустрията и селското стопанство."
+                                                        : "To be a trusted Bulgarian technology partner for smart, connected and sustainable industrial and agricultural solutions.")
                         </p>
                     </div>
 
@@ -107,7 +123,11 @@
 
                     <i class="bi bi-building"></i>
 
-                    <h2>Registered<br />Identity</h2>
+                    <h2>
+                        @(isBulgarian ? "Фирмена" : "Registered")
+                        <br />
+                        @(isBulgarian ? "информация" : "Identity")
+                    </h2>
 
                 </div>
 
@@ -118,33 +138,69 @@
                 <dl class="identity-details">
 
                     <div class="identity-row">
-                        <dt>Public brand</dt>
+                        <dt>
+                            @(isBulgarian
+                                                        ? "Търговска марка"
+                                                        : "Public brand")
+                        </dt>
+
                         <dd>Trakia Technology 2026</dd>
                     </div>
 
                     <div class="identity-row">
-                        <dt>Registered legal name</dt>
+                        <dt>
+                            @(isBulgarian
+                                                        ? "Наименование на дружеството"
+                                                        : "Registered legal name")
+                        </dt>
+
                         <dd>Тракия Текнолъджи 2026 ЕООД</dd>
                     </div>
 
                     <div class="identity-row">
-                        <dt>English legal reference</dt>
+                        <dt>
+                            @(isBulgarian
+                                                        ? "Наименование на английски език"
+                                                        : "English legal reference")
+                        </dt>
+
                         <dd>Trakia Technology 2026 Ltd. (EOOD)</dd>
                     </div>
 
                     <div class="identity-row">
-                        <dt>UIC / EIK</dt>
+                        <dt>
+                            @(isBulgarian ? "ЕИК" : "UIC / EIK")
+                        </dt>
+
                         <dd>208968638</dd>
                     </div>
 
                     <div class="identity-row">
-                        <dt>Registered</dt>
-                        <dd>20 October 2026</dd>
+                        <dt>
+                            @(isBulgarian
+                                                        ? "Дата на регистрация"
+                                                        : "Registered")
+                        </dt>
+
+                        <dd>
+                            @(isBulgarian
+                                                        ? "20 октомври 2026 г."
+                                                        : "20 October 2026")
+                        </dd>
                     </div>
 
                     <div class="identity-row">
-                        <dt>Registered office</dt>
-                        <dd>ul. "12", No. 13, Mihaylovo 6051, Bulgaria</dd>
+                        <dt>
+                            @(isBulgarian
+                                                        ? "Седалище и адрес на управление"
+                                                        : "Registered office")
+                        </dt>
+
+                        <dd>
+                            @(isBulgarian
+                                                        ? "ул. \"12\", № 13, с. Михайлово 6051, България"
+                                                        : "ul. \"12\", No. 13, Mihaylovo 6051, Bulgaria")
+                        </dd>
                     </div>
 
                 </dl>
@@ -161,13 +217,18 @@
 <section class="about-expertise">
     <div class="container">
 
-        <h2>Our Areas of Expertise</h2>
+        <h2>
+            @(isBulgarian
+                        ? "Нашите области на компетентност"
+                        : "Our Areas of Expertise")
+        </h2>
 
         <div class="section-divider"></div>
 
         <p class="expertise-intro">
-            Combining engineering, software development and modern
-            technology to deliver practical industrial solutions.
+            @(isBulgarian
+                        ? "Съчетаваме инженеринг, разработка на софтуер и съвременни технологии, за да предоставяме практически решения за индустрията."
+                        : "Combining engineering, software development and modern technology to deliver practical industrial solutions.")
         </p>
 
         <div class="row g-4">
@@ -178,11 +239,16 @@
 
                     <i class="bi bi-gear"></i>
 
-                    <h3>Engineering</h3>
+                    <h3>
+                        @(isBulgarian
+                                                ? "Инженеринг"
+                                                : "Engineering")
+                    </h3>
 
                     <p>
-                        Industrial automation, instrumentation
-                        and control systems.
+                        @(isBulgarian
+                                                ? "Индустриална автоматизация, контролно-измервателни прибори и системи за управление."
+                                                : "Industrial automation, instrumentation and control systems.")
                     </p>
 
                 </div>
@@ -195,11 +261,16 @@
 
                     <i class="bi bi-code-slash"></i>
 
-                    <h3>Software Development</h3>
+                    <h3>
+                        @(isBulgarian
+                                                ? "Разработка на софтуер"
+                                                : "Software Development")
+                    </h3>
 
                     <p>
-                        C# and .NET applications, web solutions
-                        and system integration.
+                        @(isBulgarian
+                                                ? "Приложения с C# и .NET, уеб решения и системна интеграция."
+                                                : "C# and .NET applications, web solutions and system integration.")
                     </p>
 
                 </div>
@@ -212,11 +283,16 @@
 
                     <i class="bi bi-diagram-3"></i>
 
-                    <h3>Technology Solutions</h3>
+                    <h3>
+                        @(isBulgarian
+                                                ? "Технологични решения"
+                                                : "Technology Solutions")
+                    </h3>
 
                     <p>
-                        IoT, remote monitoring, connectivity
-                        and intelligent engineering solutions.
+                        @(isBulgarian
+                                                ? "IoT, дистанционен мониторинг, свързаност и интелигентни инженерни решения."
+                                                : "IoT, remote monitoring, connectivity and intelligent engineering solutions.")
                     </p>
 
                 </div>
@@ -237,11 +313,16 @@
         <div class="contact-banner-content">
 
             <div>
-                <h2>Let's build something together.</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Нека създадем нещо заедно."
+                                        : "Let's build something together.")
+                </h2>
 
                 <p>
-                    Get in touch to discuss your next engineering
-                    or technology project.
+                    @(isBulgarian
+                                        ? "Свържете се с нас, за да обсъдим вашия следващ инженерен или технологичен проект."
+                                        : "Get in touch to discuss your next engineering or technology project.")
                 </p>
             </div>
 
@@ -250,7 +331,10 @@
                class="btn-primary-custom">
 
                 <i class="bi bi-envelope"></i>
-                Contact Us
+
+                @(isBulgarian
+                                ? "Свържете се с нас"
+                                : "Contact Us")
 
             </a>
 

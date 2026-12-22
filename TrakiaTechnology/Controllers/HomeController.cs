@@ -1,7 +1,9 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Globalization;
 using TrakiaTechnology.Models;
 using TrakiaTechnology.Services;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace TrakiaTechnology.Controllers
 {
@@ -47,9 +49,13 @@ namespace TrakiaTechnology.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [EnableRateLimiting("ContactForm")]
         public async Task<IActionResult> Contact(
             ContactViewModel model)
         {
+            bool isBulgarian = CultureInfo.CurrentUICulture
+                .TwoLetterISOLanguageName == "bg";
+
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -62,14 +68,16 @@ namespace TrakiaTechnology.Controllers
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Unable to send your message. Please try again later.");
+                    isBulgarian
+                        ? "Неуспешно изпращане на съобщението. Моля, опитайте отново по-късно."
+                        : "Unable to send your message. Please try again later.");
 
                 return View(model);
             }
 
-            TempData["SuccessMessage"] =
-                "Thank you for contacting Trakia Technology. " +
-                "We will get back to you shortly.";
+            TempData["SuccessMessage"] = isBulgarian
+                ? "Благодарим ви, че се свързахте с Trakia Technology. Ще се свържем с вас възможно най-скоро."
+                : "Thank you for contacting Trakia Technology. We will get back to you shortly.";
 
             return RedirectToAction(nameof(Contact));
         }

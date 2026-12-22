@@ -1,14 +1,28 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using System.Globalization
+
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    string returnUrl = Context.Request.PathBase.ToString()
+        + Context.Request.Path.ToString()
+        + Context.Request.QueryString.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="@(isBulgarian ? "bg" : "en")">
 <head>
     <meta charset="utf-8" />
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewData["Title"] - Trakia Technology 2026</title>
 
     <meta name="description"
-          content="Trakia Technology - Industrial automation, control systems and engineering solutions." />
+          content="@(isBulgarian
+                        ? "Тракия Текнолъджи - Индустриална автоматизация, системи за управление и инженерни решения."
+                        : "Trakia Technology - Industrial automation, control systems and engineering solutions.")" />
 
     <link rel="stylesheet"
           href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -19,6 +33,7 @@
     <link rel="stylesheet"
           href="~/css/site.css"
           asp-append-version="true" />
+
     <link rel="icon"
           type="image/png"
           href="~/favicon.png"
@@ -48,7 +63,7 @@
                         data-bs-target="#mainNavigation"
                         aria-controls="mainNavigation"
                         aria-expanded="false"
-                        aria-label="Toggle navigation">
+                        aria-label="@(isBulgarian ? "Навигация" : "Toggle navigation")">
 
                     <i class="bi bi-list"></i>
                 </button>
@@ -61,47 +76,81 @@
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
-                               asp-action="Index">Home</a>
+                               asp-action="Index">
+                                @(isBulgarian ? "Начало" : "Home")
+                            </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
-                               asp-action="About">About Us</a>
+                               asp-action="About">
+                                @(isBulgarian ? "За нас" : "About Us")
+                            </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
-                               asp-action="Services">Services</a>
+                               asp-action="Services">
+                                @(isBulgarian ? "Услуги" : "Services")
+                            </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
-                               asp-action="Projects">Projects</a>
+                               asp-action="Projects">
+                                @(isBulgarian ? "Проекти" : "Projects")
+                            </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
-                               asp-action="Technology">Technology</a>
+                               asp-action="Technology">
+                                @(isBulgarian ? "Технологии" : "Technology")
+                            </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
-                               asp-action="Contact">Contact</a>
+                               asp-action="Contact">
+                                @(isBulgarian ? "Контакти" : "Contact")
+                            </a>
                         </li>
 
                     </ul>
 
-                    <div class="language-selector">
+                    <form asp-controller="Language"
+                          asp-action="SetLanguage"
+                          method="post"
+                          class="language-selector">
+
+                        <input type="hidden"
+                               name="returnUrl"
+                               value="@returnUrl" />
+
                         <i class="bi bi-globe"></i>
-                        <span>EN</span>
+
+                        <button type="submit"
+                                name="culture"
+                                value="bg-BG"
+                                class="language-button @(isBulgarian ? "active-language" : "")">
+                            BG
+                        </button>
+
                         <span class="language-divider">|</span>
-                        <span>BG</span>
-                    </div>
+
+                        <button type="submit"
+                                name="culture"
+                                value="en-US"
+                                class="language-button @(!isBulgarian ? "active-language" : "")">
+                            EN
+                        </button>
+
+                    </form>
 
                 </div>
             </div>
@@ -124,56 +173,104 @@
                     </h5>
 
                     <p>
-                        Industrial automation, engineering
-                        and intelligent control solutions
-                        for modern industries.
+                        @(isBulgarian
+                                                ? "Индустриална автоматизация, инженерни решения и интелигентни системи за управление за съвременната индустрия."
+                                                : "Industrial automation, engineering and intelligent control solutions for modern industries.")
                     </p>
 
                 </div>
 
                 <div class="col-lg-2 col-md-6">
 
-                    <h5>Quick Links</h5>
+                    <h5>
+                        @(isBulgarian ? "Бързи връзки" : "Quick Links")
+                    </h5>
 
                     <a asp-controller="Home"
-                       asp-action="Index">Home</a>
+                       asp-action="Index">
+                        @(isBulgarian ? "Начало" : "Home")
+                    </a>
 
                     <a asp-controller="Home"
-                       asp-action="About">About Us</a>
+                       asp-action="About">
+                        @(isBulgarian ? "За нас" : "About Us")
+                    </a>
 
                     <a asp-controller="Home"
-                       asp-action="Services">Services</a>
+                       asp-action="Services">
+                        @(isBulgarian ? "Услуги" : "Services")
+                    </a>
 
                     <a asp-controller="Home"
-                       asp-action="Projects">Projects</a>
+                       asp-action="Projects">
+                        @(isBulgarian ? "Проекти" : "Projects")
+                    </a>
 
                 </div>
 
                 <div class="col-lg-3 col-md-6">
 
-                    <h5>Our Services</h5>
+                    <h5>
+                        @(isBulgarian ? "Нашите услуги" : "Our Services")
+                    </h5>
 
-                    <p>Industrial Automation</p>
-                    <p>PLC & SCADA Systems</p>
-                    <p>IoT & Remote Monitoring</p>
-                    <p>Engineering Solutions</p>
+                    <p>
+                        @(isBulgarian
+                                                ? "Индустриална автоматизация"
+                                                : "Industrial Automation")
+                    </p>
+
+                    <p>
+                        @(isBulgarian
+                                                ? "PLC и SCADA системи"
+                                                : "PLC & SCADA Systems")
+                    </p>
+
+                    <p>
+                        @(isBulgarian
+                                                ? "IoT и дистанционен мониторинг"
+                                                : "IoT & Remote Monitoring")
+                    </p>
+
+                    <p>
+                        @(isBulgarian
+                                                ? "Инженерни решения"
+                                                : "Engineering Solutions")
+                    </p>
 
                 </div>
 
                 <div class="col-lg-3 col-md-6">
 
-                    <h5>Contact</h5>
+                    <h5>
+                        @(isBulgarian ? "Контакти" : "Contact")
+                    </h5>
 
                     <p>
                         <i class="bi bi-geo-alt"></i>
-                        Bulgaria
+                        @(isBulgarian
+                                                ? "Михайлово, България"
+                                                : "Mihaylovo, Bulgaria")
                     </p>
+
+                    <a href="tel:+35942919717">
+                        <i class="bi bi-telephone"></i>
+                        +359 42 919 717
+                    </a>
+
+                    <a href="mailto:ganev02@gmail.com">
+                        <i class="bi bi-envelope"></i>
+                        ganev02@gmail.com
+                    </a>
 
                     <a asp-controller="Home"
                        asp-action="Contact">
 
-                        <i class="bi bi-envelope"></i>
-                        Get in Touch
+                        <i class="bi bi-chat-dots"></i>
+
+                        @(isBulgarian
+                                                ? "Свържете се с нас"
+                                                : "Get in Touch")
 
                     </a>
 
@@ -185,13 +282,37 @@
 
                 <span>
                     &copy; @DateTime.Now.Year
-                    Trakia Technology 2026 Ltd.
-                    All rights reserved.
+
+                    @(isBulgarian
+                                        ? "Тракия Текнолъджи 2026 ЕООД. Всички права запазени."
+                                        : "Trakia Technology 2026 Ltd. All rights reserved.")
                 </span>
 
                 <a asp-controller="Home"
                    asp-action="Privacy">
-                    Privacy Policy
+
+                    @(isBulgarian
+                                        ? "Политика за поверителност"
+                                        : "Privacy Policy")
+
+                </a>
+
+            </div>
+
+            <div class="developer-credit">
+
+                @(isBulgarian
+                                ? "Дизайн и разработка от"
+                                : "Designed & Developed by")
+
+                <a href="https://github.com/ZhivkoZhelev95"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    @(isBulgarian ? "Живко Желев" : "Zhivko Zhelev")
+
+                    <i class="bi bi-github"></i>
+
                 </a>
 
             </div>

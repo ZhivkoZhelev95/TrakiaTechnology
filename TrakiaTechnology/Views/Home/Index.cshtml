@@ -1,5 +1,10 @@
-﻿@{
-    ViewData["Title"] = "Home";
+﻿@using System.Globalization
+
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian ? "Начало" : "Home";
 }
 
 <!-- HERO SECTION -->
@@ -13,20 +18,27 @@
             </span>
 
             <h1>
-                Industrial Automation
+                @(isBulgarian
+                                ? "Индустриална автоматизация"
+                                : "Industrial Automation")
                 <br />
-                &amp; Control Solutions
+                @(isBulgarian
+                                ? "и системи за управление"
+                                : "& Control Solutions")
             </h1>
 
             <h2>
-                Design · Engineering · Integration · Commissioning
+                @(isBulgarian
+                                ? "Проектиране · Инженеринг · Интеграция · Въвеждане в експлоатация"
+                                : "Design · Engineering · Integration · Commissioning")
             </h2>
 
             <div class="hero-divider"></div>
 
             <p>
-                Engineering and technology solutions
-                for industrial, energy and agricultural projects.
+                @(isBulgarian
+                                ? "Инженерни и технологични решения за проекти в индустрията, енергетиката и селското стопанство."
+                                : "Engineering and technology solutions for industrial, energy and agricultural projects.")
             </p>
 
             <div class="hero-buttons">
@@ -35,7 +47,10 @@
                    asp-action="Services"
                    class="btn-primary-custom">
 
-                    Our Services
+                    @(isBulgarian
+                                        ? "Нашите услуги"
+                                        : "Our Services")
+
                     <i class="bi bi-chevron-right"></i>
 
                 </a>
@@ -44,7 +59,10 @@
                    asp-action="Contact"
                    class="btn-outline-custom">
 
-                    Contact Us
+                    @(isBulgarian
+                                        ? "Свържете се с нас"
+                                        : "Contact Us")
+
                     <i class="bi bi-envelope"></i>
 
                 </a>
@@ -65,42 +83,88 @@
             <div class="col-lg-2 col-md-4 col-6">
                 <a asp-action="Services" class="service-item">
                     <i class="bi bi-gear"></i>
-                    <span>PLC &amp; SCADA<br />Automation</span>
+
+                    <span>
+                        @(isBulgarian ? "PLC и SCADA" : "PLC & SCADA")
+                        <br />
+                        @(isBulgarian ? "Автоматизация" : "Automation")
+                    </span>
+
                 </a>
             </div>
 
             <div class="col-lg-2 col-md-4 col-6">
                 <a asp-action="Services" class="service-item">
                     <i class="bi bi-speedometer2"></i>
-                    <span>Instrumentation<br />&amp; Process Control</span>
+
+                    <span>
+                        @(isBulgarian ? "КИП и" : "Instrumentation")
+                        <br />
+                        @(isBulgarian
+                                                ? "Управление на процеси"
+                                                : "& Process Control")
+                    </span>
+
                 </a>
             </div>
 
             <div class="col-lg-2 col-md-4 col-6">
                 <a asp-action="Services" class="service-item">
                     <i class="bi bi-display"></i>
-                    <span>HMI &amp;<br />Control Systems</span>
+
+                    <span>
+                        @(isBulgarian ? "HMI и" : "HMI &")
+                        <br />
+                        @(isBulgarian
+                                                ? "Системи за управление"
+                                                : "Control Systems")
+                    </span>
+
                 </a>
             </div>
 
             <div class="col-lg-2 col-md-4 col-6">
                 <a asp-action="Services" class="service-item">
                     <i class="bi bi-broadcast"></i>
-                    <span>IIoT &amp; Remote<br />Monitoring</span>
+
+                    <span>
+                        @(isBulgarian
+                                                ? "IIoT и дистанционен"
+                                                : "IIoT & Remote")
+                        <br />
+                        @(isBulgarian ? "Мониторинг" : "Monitoring")
+                    </span>
+
                 </a>
             </div>
 
             <div class="col-lg-2 col-md-4 col-6">
                 <a asp-action="Services" class="service-item">
                     <i class="bi bi-cone-striped"></i>
-                    <span>Engineering &amp;<br />Commissioning</span>
+
+                    <span>
+                        @(isBulgarian
+                                                ? "Инженеринг и"
+                                                : "Engineering &")
+                        <br />
+                        @(isBulgarian
+                                                ? "Пуск и настройка"
+                                                : "Commissioning")
+                    </span>
+
                 </a>
             </div>
 
             <div class="col-lg-2 col-md-4 col-6">
                 <a asp-action="Services" class="service-item">
                     <i class="bi bi-tools"></i>
-                    <span>Service &amp;<br />Maintenance</span>
+
+                    <span>
+                        @(isBulgarian ? "Сервиз и" : "Service &")
+                        <br />
+                        @(isBulgarian ? "Поддръжка" : "Maintenance")
+                    </span>
+
                 </a>
             </div>
 
@@ -117,7 +181,12 @@
         <div class="section-heading">
 
             <div>
-                <h2>Projects &amp; Solutions</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Проекти и решения"
+                                        : "Projects & Solutions")
+                </h2>
+
                 <div class="section-divider"></div>
             </div>
 
@@ -125,7 +194,10 @@
                asp-action="Projects"
                class="view-all-link">
 
-                View All Projects
+                @(isBulgarian
+                                ? "Вижте всички проекти"
+                                : "View All Projects")
+
                 <i class="bi bi-arrow-right"></i>
 
             </a>
@@ -139,14 +211,24 @@
                 <a asp-action="Projects" class="project-card">
 
                     <img src="~/images/food-industry.jpg"
-                         alt="Industrial food processing equipment"
+                         alt="@(isBulgarian
+                                                      ? "Индустриално оборудване за хранително-вкусовата промишленост"
+                                                      : "Industrial food processing equipment")"
                          loading="lazy" />
 
                     <div class="project-card-content">
 
-                        <h3>Process Automation</h3>
+                        <h3>
+                            @(isBulgarian
+                                                        ? "Автоматизация на процеси"
+                                                        : "Process Automation")
+                        </h3>
 
-                        <p>PLC, SCADA &amp; Data Logging</p>
+                        <p>
+                            @(isBulgarian
+                                                        ? "PLC, SCADA и запис на данни"
+                                                        : "PLC, SCADA & Data Logging")
+                        </p>
 
                     </div>
 
@@ -159,14 +241,24 @@
                 <a asp-action="Projects" class="project-card">
 
                     <img src="~/images/water-treatment.jpg"
-                         alt="Water treatment facility"
+                         alt="@(isBulgarian
+                                                      ? "Съоръжение за пречистване на вода"
+                                                      : "Water treatment facility")"
                          loading="lazy" />
 
                     <div class="project-card-content">
 
-                        <h3>Water Treatment</h3>
+                        <h3>
+                            @(isBulgarian
+                                                        ? "Пречистване на води"
+                                                        : "Water Treatment")
+                        </h3>
 
-                        <p>Automation &amp; Remote Control</p>
+                        <p>
+                            @(isBulgarian
+                                                        ? "Автоматизация и дистанционно управление"
+                                                        : "Automation & Remote Control")
+                        </p>
 
                     </div>
 
@@ -179,14 +271,24 @@
                 <a asp-action="Projects" class="project-card">
 
                     <img src="~/images/smart-greenhouse.jpg"
-                         alt="Modern automated greenhouse"
+                         alt="@(isBulgarian
+                                                      ? "Модерна автоматизирана оранжерия"
+                                                      : "Modern automated greenhouse")"
                          loading="lazy" />
 
                     <div class="project-card-content">
 
-                        <h3>Smart Greenhouse</h3>
+                        <h3>
+                            @(isBulgarian
+                                                        ? "Интелигентни оранжерии"
+                                                        : "Smart Greenhouse")
+                        </h3>
 
-                        <p>Climate, Irrigation &amp; Monitoring</p>
+                        <p>
+                            @(isBulgarian
+                                                        ? "Климат, напояване и мониторинг"
+                                                        : "Climate, Irrigation & Monitoring")
+                        </p>
 
                     </div>
 
@@ -199,14 +301,24 @@
                 <a asp-action="Projects" class="project-card">
 
                     <img src="~/images/control-systems.jpg"
-                         alt="Industrial control cabinets"
+                         alt="@(isBulgarian
+                                                      ? "Индустриални табла за управление"
+                                                      : "Industrial control cabinets")"
                          loading="lazy" />
 
                     <div class="project-card-content">
 
-                        <h3>Industrial Control Systems</h3>
+                        <h3>
+                            @(isBulgarian
+                                                        ? "Индустриални системи за управление"
+                                                        : "Industrial Control Systems")
+                        </h3>
 
-                        <p>Design &amp; Integration</p>
+                        <p>
+                            @(isBulgarian
+                                                        ? "Проектиране и интеграция"
+                                                        : "Design & Integration")
+                        </p>
 
                     </div>
 
@@ -228,11 +340,16 @@
         <div class="contact-banner-content">
 
             <div>
-                <h2>Have a project in mind?</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Имате идея за проект?"
+                                        : "Have a project in mind?")
+                </h2>
 
                 <p>
-                    Let's discuss your requirements and
-                    explore the right solution together.
+                    @(isBulgarian
+                                        ? "Нека обсъдим вашите изисквания и заедно намерим най-подходящото решение."
+                                        : "Let's discuss your requirements and explore the right solution together.")
                 </p>
             </div>
 
@@ -241,7 +358,10 @@
                class="btn-primary-custom">
 
                 <i class="bi bi-envelope"></i>
-                Get in Touch
+
+                @(isBulgarian
+                                ? "Свържете се с нас"
+                                : "Get in Touch")
 
             </a>
 

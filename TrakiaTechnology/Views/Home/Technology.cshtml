@@ -1,5 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Technology";
+﻿@using System.Globalization
+
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian
+        ? "Технологии"
+        : "Technology";
 }
 
 <!-- TECHNOLOGY HERO -->
@@ -8,15 +15,21 @@
     <div class="container">
 
         <h1>
-            Industrial Automation<br />
-            & Software Technologies
+            @(isBulgarian
+                        ? "Индустриална автоматизация"
+                        : "Industrial Automation")
+            <br />
+            @(isBulgarian
+                        ? "и софтуерни технологии"
+                        : "& Software Technologies")
         </h1>
 
         <div class="section-divider"></div>
 
         <p>
-            Proven industrial platforms and modern software technologies
-            for reliable, secure and scalable solutions.
+            @(isBulgarian
+                        ? "Доказани индустриални платформи и съвременни софтуерни технологии за надеждни, сигурни и мащабируеми решения."
+                        : "Proven industrial platforms and modern software technologies for reliable, secure and scalable solutions.")
         </p>
 
     </div>
@@ -35,15 +48,17 @@
             <div class="col-lg-9">
 
                 <h2 class="technology-section-title">
-                    Our Technology Stack
+                    @(isBulgarian
+                                        ? "Технологии, които използваме"
+                                        : "Our Technology Stack")
                 </h2>
 
                 <div class="section-divider"></div>
 
                 <p class="technology-intro">
-                    We combine leading industrial hardware, modern software
-                    and secure integration standards to deliver end-to-end
-                    automation and monitoring solutions.
+                    @(isBulgarian
+                                        ? "Съчетаваме водещо индустриално оборудване, съвременен софтуер и сигурни стандарти за интеграция, за да предоставяме цялостни решения за автоматизация и мониторинг."
+                                        : "We combine leading industrial hardware, modern software and secure integration standards to deliver end-to-end automation and monitoring solutions.")
                 </p>
 
                 <div class="row g-3">
@@ -60,12 +75,16 @@
 
                             <div class="technology-card-content">
 
-                                <h3>Siemens PLC Systems</h3>
+                                <h3>
+                                    @(isBulgarian
+                                                                        ? "Siemens PLC системи"
+                                                                        : "Siemens PLC Systems")
+                                </h3>
 
                                 <p>
-                                    Industrial control with Siemens SIMATIC
-                                    S7-1200 G2 and the TIA Portal ecosystem
-                                    for reliable and flexible automation.
+                                    @(isBulgarian
+                                                                        ? "Индустриално управление със Siemens SIMATIC S7-1200 G2 и платформата TIA Portal за надеждна и гъвкава автоматизация."
+                                                                        : "Industrial control with Siemens SIMATIC S7-1200 G2 and the TIA Portal ecosystem for reliable and flexible automation.")
                                 </p>
 
                             </div>
@@ -88,12 +107,16 @@
 
                             <div class="technology-card-content">
 
-                                <h3>C# and ASP.NET Core</h3>
+                                <h3>
+                                    @(isBulgarian
+                                                                        ? "C# и ASP.NET Core"
+                                                                        : "C# and ASP.NET Core")
+                                </h3>
 
                                 <p>
-                                    Modern, high-performance business and
-                                    industrial applications using C# and
-                                    ASP.NET Core.
+                                    @(isBulgarian
+                                                                        ? "Съвременни високопроизводителни бизнес и индустриални приложения, разработени с C# и ASP.NET Core."
+                                                                        : "Modern, high-performance business and industrial applications using C# and ASP.NET Core.")
                                 </p>
 
                             </div>
@@ -115,12 +138,16 @@
 
                             <div class="technology-card-content">
 
-                                <h3>OPC UA Gateway</h3>
+                                <h3>
+                                    @(isBulgarian
+                                                                        ? "OPC UA шлюз"
+                                                                        : "OPC UA Gateway")
+                                </h3>
 
                                 <p>
-                                    Standard-based data exchange for
-                                    interoperability between PLC systems,
-                                    software and enterprise applications.
+                                    @(isBulgarian
+                                                                        ? "Стандартизиран обмен на данни, осигуряващ съвместимост между PLC системи, софтуер и корпоративни приложения."
+                                                                        : "Standard-based data exchange for interoperability between PLC systems, software and enterprise applications.")
                                 </p>
 
                             </div>
@@ -142,12 +169,16 @@
 
                             <div class="technology-card-content">
 
-                                <h3>Databases</h3>
+                                <h3>
+                                    @(isBulgarian
+                                                                        ? "Бази данни"
+                                                                        : "Databases")
+                                </h3>
 
                                 <p>
-                                    Robust and scalable data storage using
-                                    PostgreSQL or SQL Server for process
-                                    data, events and business information.
+                                    @(isBulgarian
+                                                                        ? "Надеждно и мащабируемо съхранение на технологични данни, събития и бизнес информация чрез PostgreSQL или SQL Server."
+                                                                        : "Robust and scalable data storage using PostgreSQL or SQL Server for process data, events and business information.")
                                 </p>
 
                             </div>
@@ -169,12 +200,16 @@
 
                             <div class="technology-card-content">
 
-                                <h3>Industrial Networks</h3>
+                                <h3>
+                                    @(isBulgarian
+                                                                        ? "Индустриални мрежи"
+                                                                        : "Industrial Networks")
+                                </h3>
 
                                 <p>
-                                    Industrial communication using
-                                    PROFINET, Industrial Ethernet and
-                                    integration with enterprise systems.
+                                    @(isBulgarian
+                                                                        ? "Индустриална комуникация чрез PROFINET и Industrial Ethernet, както и интеграция с корпоративни системи."
+                                                                        : "Industrial communication using PROFINET, Industrial Ethernet and integration with enterprise systems.")
                                 </p>
 
                             </div>
@@ -196,12 +231,16 @@
 
                             <div class="technology-card-content">
 
-                                <h3>Cybersecurity</h3>
+                                <h3>
+                                    @(isBulgarian
+                                                                        ? "Киберсигурност"
+                                                                        : "Cybersecurity")
+                                </h3>
 
                                 <p>
-                                    Defense-in-depth principles including
-                                    access control, encryption, network
-                                    segmentation and security updates.
+                                    @(isBulgarian
+                                                                        ? "Принципи на многослойна защита, включително контрол на достъпа, криптиране, сегментиране на мрежите и актуализации на сигурността."
+                                                                        : "Defense-in-depth principles including access control, encryption, network segmentation and security updates.")
                                 </p>
 
                             </div>
@@ -221,13 +260,18 @@
 
                 <aside class="architecture-panel">
 
-                    <h2>From Plant to Application</h2>
+                    <h2>
+                        @(isBulgarian
+                                                ? "От производството до приложението"
+                                                : "From Plant to Application")
+                    </h2>
 
                     <div class="section-divider"></div>
 
                     <p>
-                        An integrated architecture for data acquisition,
-                        control, monitoring and analysis.
+                        @(isBulgarian
+                                                ? "Интегрирана архитектура за събиране на данни, управление, мониторинг и анализ."
+                                                : "An integrated architecture for data acquisition, control, monitoring and analysis.")
                     </p>
 
                     <div class="architecture-flow">
@@ -241,8 +285,15 @@
                             </div>
 
                             <div class="architecture-label">
-                                <strong>Web Applications</strong>
+
+                                <strong>
+                                    @(isBulgarian
+                                                                        ? "Уеб приложения"
+                                                                        : "Web Applications")
+                                </strong>
+
                                 <span>ASP.NET Core / C#</span>
+
                             </div>
 
                         </div>
@@ -261,8 +312,15 @@
                             </div>
 
                             <div class="architecture-label">
-                                <strong>Databases</strong>
+
+                                <strong>
+                                    @(isBulgarian
+                                                                        ? "Бази данни"
+                                                                        : "Databases")
+                                </strong>
+
                                 <span>PostgreSQL / SQL Server</span>
+
                             </div>
 
                         </div>
@@ -281,8 +339,19 @@
                             </div>
 
                             <div class="architecture-label">
-                                <strong>OPC UA Gateway</strong>
-                                <span>Secure Data Exchange</span>
+
+                                <strong>
+                                    @(isBulgarian
+                                                                        ? "OPC UA шлюз"
+                                                                        : "OPC UA Gateway")
+                                </strong>
+
+                                <span>
+                                    @(isBulgarian
+                                                                        ? "Сигурен обмен на данни"
+                                                                        : "Secure Data Exchange")
+                                </span>
+
                             </div>
 
                         </div>
@@ -321,8 +390,19 @@
                             </div>
 
                             <div class="architecture-label">
-                                <strong>Field Devices</strong>
-                                <span>Sensors / Actuators</span>
+
+                                <strong>
+                                    @(isBulgarian
+                                                                        ? "Полеви устройства"
+                                                                        : "Field Devices")
+                                </strong>
+
+                                <span>
+                                    @(isBulgarian
+                                                                        ? "Сензори / Изпълнителни механизми"
+                                                                        : "Sensors / Actuators")
+                                </span>
+
                             </div>
 
                         </div>
@@ -352,11 +432,16 @@
 
                 <div>
 
-                    <h2>See Our Technology in Action</h2>
+                    <h2>
+                        @(isBulgarian
+                                                ? "Вижте нашите технологии в действие"
+                                                : "See Our Technology in Action")
+                    </h2>
 
                     <p>
-                        Explore our projects, including the Smart Greenhouse
-                        with Siemens PLC, monitoring and control.
+                        @(isBulgarian
+                                                ? "Разгледайте нашите проекти, включително интелигентната оранжерия със Siemens PLC, мониторинг и управление."
+                                                : "Explore our projects, including the Smart Greenhouse with Siemens PLC, monitoring and control.")
                     </p>
 
                 </div>
@@ -367,7 +452,10 @@
                asp-action="Projects"
                class="project-primary-button">
 
-                View Projects
+                @(isBulgarian
+                                ? "Разгледайте проектите"
+                                : "View Projects")
+
                 <i class="bi bi-arrow-right"></i>
 
             </a>

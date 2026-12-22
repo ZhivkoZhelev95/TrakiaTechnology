@@ -1,5 +1,10 @@
-﻿@{
-    ViewData["Title"] = "Projects";
+﻿@using System.Globalization
+
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian ? "Проекти" : "Projects";
 }
 
 <!-- PROJECTS HERO -->
@@ -7,13 +12,16 @@
 <section class="page-hero projects-hero">
     <div class="container">
 
-        <h1>Projects</h1>
+        <h1>
+            @(isBulgarian ? "Проекти" : "Projects")
+        </h1>
 
         <div class="section-divider"></div>
 
         <p>
-            Our engineering and software projects in industrial
-            automation, IoT and digitalization.
+            @(isBulgarian
+                        ? "Нашите инженерни и софтуерни проекти в областта на индустриалната автоматизация, IoT и дигитализацията."
+                        : "Our engineering and software projects in industrial automation, IoT and digitalization.")
         </p>
 
     </div>
@@ -26,12 +34,18 @@
     <div class="container">
 
         <a asp-controller="Home" asp-action="Index">
-            <i class="bi bi-house-door-fill"></i> Home
+
+            <i class="bi bi-house-door-fill"></i>
+
+            @(isBulgarian ? "Начало" : "Home")
+
         </a>
 
         <i class="bi bi-chevron-right"></i>
 
-        <span>Projects</span>
+        <span>
+            @(isBulgarian ? "Проекти" : "Projects")
+        </span>
 
     </div>
 </div>
@@ -50,25 +64,38 @@
                 <input type="search"
                        id="projectSearch"
                        class="form-control"
-                       aria-label="Search projects"
-                       placeholder="Search projects (e.g. greenhouse, PLC, IoT...)" />
+                       aria-label="@(isBulgarian ? "Търсене на проекти" : "Search projects")"
+                       placeholder="@(isBulgarian
+                                                  ? "Търсене на проекти (напр. оранжерия, PLC, IoT...)"
+                                                  : "Search projects (e.g. greenhouse, PLC, IoT...)")" />
             </div>
 
             <select id="statusFilter"
                     class="form-select"
-                    aria-label="Filter by status">
+                    aria-label="@(isBulgarian ? "Филтриране по статус" : "Filter by status")">
 
-                <option value="">All Statuses</option>
-                <option value="development">In Development</option>
-                <option value="concept">Concept</option>
+                <option value="">
+                    @(isBulgarian ? "Всички статуси" : "All Statuses")
+                </option>
+
+                <option value="development">
+                    @(isBulgarian ? "В разработка" : "In Development")
+                </option>
+
+                <option value="concept">
+                    @(isBulgarian ? "Концепция" : "Concept")
+                </option>
 
             </select>
 
             <select id="technologyFilter"
                     class="form-select"
-                    aria-label="Filter by technology">
+                    aria-label="@(isBulgarian ? "Филтриране по технология" : "Filter by technology")">
 
-                <option value="">All Technologies</option>
+                <option value="">
+                    @(isBulgarian ? "Всички технологии" : "All Technologies")
+                </option>
+
                 <option value="plc">PLC</option>
                 <option value="iot">IoT</option>
                 <option value="dotnet">C# / .NET</option>
@@ -77,12 +104,23 @@
 
             <select id="categoryFilter"
                     class="form-select"
-                    aria-label="Filter by category">
+                    aria-label="@(isBulgarian ? "Филтриране по категория" : "Filter by category")">
 
-                <option value="">All Categories</option>
-                <option value="agriculture">Agriculture</option>
-                <option value="industrial">Industrial</option>
-                <option value="software">Software</option>
+                <option value="">
+                    @(isBulgarian ? "Всички категории" : "All Categories")
+                </option>
+
+                <option value="agriculture">
+                    @(isBulgarian ? "Селско стопанство" : "Agriculture")
+                </option>
+
+                <option value="industrial">
+                    @(isBulgarian ? "Индустрия" : "Industrial")
+                </option>
+
+                <option value="software">
+                    @(isBulgarian ? "Софтуер" : "Software")
+                </option>
 
             </select>
 
@@ -91,7 +129,7 @@
                 <button type="button"
                         id="gridView"
                         class="view-button active"
-                        aria-label="Grid view"
+                        aria-label="@(isBulgarian ? "Изглед в мрежа" : "Grid view")"
                         aria-pressed="true">
 
                     <i class="bi bi-grid-3x3-gap-fill"></i>
@@ -101,7 +139,7 @@
                 <button type="button"
                         id="listView"
                         class="view-button"
-                        aria-label="List view"
+                        aria-label="@(isBulgarian ? "Изглед в списък" : "List view")"
                         aria-pressed="false">
 
                     <i class="bi bi-list-ul"></i>
@@ -123,39 +161,56 @@
             <div class="greenhouse-image">
 
                 <img src="~/images/smart-greenhouse.jpg"
-                     alt="Modern commercial greenhouse"
+                     alt="@(isBulgarian
+                                              ? "Съвременна производствена оранжерия"
+                                              : "Modern commercial greenhouse")"
                      asp-append-version="true" />
 
                 <div class="greenhouse-label">
+
                     <i class="bi bi-leaf"></i>
-                    Smart Greenhouse
+
+                    @(isBulgarian
+                                        ? "Интелигентна оранжерия"
+                                        : "Smart Greenhouse")
+
                 </div>
 
                 <div class="greenhouse-features">
 
                     <div>
                         <i class="bi bi-thermometer-half"></i>
-                        <span>Temperature</span>
+                        <span>
+                            @(isBulgarian ? "Температура" : "Temperature")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-droplet"></i>
-                        <span>Humidity</span>
+                        <span>
+                            @(isBulgarian ? "Влажност" : "Humidity")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-sun"></i>
-                        <span>Lighting</span>
+                        <span>
+                            @(isBulgarian ? "Осветление" : "Lighting")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-moisture"></i>
-                        <span>Irrigation</span>
+                        <span>
+                            @(isBulgarian ? "Напояване" : "Irrigation")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-camera-video"></i>
-                        <span>Cameras</span>
+                        <span>
+                            @(isBulgarian ? "Камери" : "Cameras")
+                        </span>
                     </div>
 
                 </div>
@@ -166,28 +221,41 @@
 
                 <div class="greenhouse-title">
 
-                    <h2>Smart Greenhouse</h2>
+                    <h2>
+                        @(isBulgarian
+                                                ? "Интелигентна оранжерия"
+                                                : "Smart Greenhouse")
+                    </h2>
 
                     <span class="project-status status-development">
+
                         <i class="bi bi-gear"></i>
-                        In Development
+
+                        @(isBulgarian
+                                                ? "В разработка"
+                                                : "In Development")
+
                     </span>
 
                 </div>
 
                 <p class="greenhouse-subtitle">
-                    Automated greenhouse monitoring and control
-                    with Siemens PLC and web dashboard.
+                    @(isBulgarian
+                                        ? "Автоматизиран мониторинг и управление на оранжерия чрез Siemens PLC и уеб интерфейс."
+                                        : "Automated greenhouse monitoring and control with Siemens PLC and web dashboard.")
                 </p>
 
                 <p>
-                    A proposed industrial-grade greenhouse solution
-                    for monitoring, control and data analysis of
-                    environmental conditions, with secure remote
-                    access and live visualization.
+                    @(isBulgarian
+                                        ? "Предложено решение от индустриален клас за мониторинг, управление и анализ на данни за условията в оранжерията, със защитен дистанционен достъп и визуализация в реално време."
+                                        : "A proposed industrial-grade greenhouse solution for monitoring, control and data analysis of environmental conditions, with secure remote access and live visualization.")
                 </p>
 
-                <h3>Technical Highlights</h3>
+                <h3>
+                    @(isBulgarian
+                                        ? "Технически характеристики"
+                                        : "Technical Highlights")
+                </h3>
 
                 <div class="technical-highlights">
 
@@ -198,22 +266,34 @@
 
                     <div>
                         <i class="bi bi-display"></i>
-                        <span>Real-time Monitoring</span>
+                        <span>
+                            @(isBulgarian
+                                                        ? "Мониторинг в реално време"
+                                                        : "Real-time Monitoring")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-bar-chart"></i>
-                        <span>Trends & Alarms</span>
+                        <span>
+                            @(isBulgarian
+                                                        ? "Трендове и аларми"
+                                                        : "Trends & Alarms")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-database"></i>
-                        <span>Database</span>
+                        <span>
+                            @(isBulgarian ? "База данни" : "Database")
+                        </span>
                     </div>
 
                     <div>
                         <i class="bi bi-camera-video"></i>
-                        <span>Cameras</span>
+                        <span>
+                            @(isBulgarian ? "Камери" : "Cameras")
+                        </span>
                     </div>
 
                 </div>
@@ -224,7 +304,10 @@
                        asp-action="Contact"
                        class="project-primary-button">
 
-                        Learn More
+                        @(isBulgarian
+                                                ? "Научете повече"
+                                                : "Learn More")
+
                         <i class="bi bi-arrow-right"></i>
 
                     </a>
@@ -234,7 +317,10 @@
                             disabled>
 
                         <i class="bi bi-lock"></i>
-                        Dashboard Coming Soon
+
+                        @(isBulgarian
+                                                ? "Уеб табло – очаквайте скоро"
+                                                : "Dashboard Coming Soon")
 
                     </button>
 
@@ -259,38 +345,61 @@
                 <div class="portfolio-image">
 
                     <img src="~/images/food-industry.jpg"
-                         alt="Industrial production equipment"
+                         alt="@(isBulgarian
+                                                      ? "Индустриално производствено оборудване"
+                                                      : "Industrial production equipment")"
                          asp-append-version="true" />
 
                     <span class="project-status status-development">
-                        In Development
+                        @(isBulgarian
+                                                ? "В разработка"
+                                                : "In Development")
                     </span>
 
                 </div>
 
                 <div class="portfolio-content">
 
-                    <h3>Production Line Automation</h3>
+                    <h3>
+                        @(isBulgarian
+                                                ? "Автоматизация на производствени линии"
+                                                : "Production Line Automation")
+                    </h3>
 
                     <p>
-                        PLC-based control and monitoring of production
-                        lines with real-time data and operator visualization.
+                        @(isBulgarian
+                                                ? "Управление и мониторинг на производствени линии чрез PLC, с данни в реално време и визуализация за операторите."
+                                                : "PLC-based control and monitoring of production lines with real-time data and operator visualization.")
                     </p>
 
-                    <h4>Technical Highlights</h4>
+                    <h4>
+                        @(isBulgarian
+                                                ? "Технически характеристики"
+                                                : "Technical Highlights")
+                    </h4>
 
                     <div class="project-tags">
+
                         <span>Siemens PLC</span>
                         <span>HMI / SCADA</span>
                         <span>OPC UA</span>
-                        <span>Data Logging</span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "Запис на данни"
+                                                        : "Data Logging")
+                        </span>
+
                     </div>
 
                     <a asp-controller="Home"
                        asp-action="Contact"
                        class="portfolio-link">
 
-                        Learn More
+                        @(isBulgarian
+                                                ? "Научете повече"
+                                                : "Learn More")
+
                         <i class="bi bi-arrow-right"></i>
 
                     </a>
@@ -310,39 +419,73 @@
                 <div class="portfolio-image">
 
                     <img src="~/images/water-treatment.jpg"
-                         alt="Industrial pumps and monitoring equipment"
+                         alt="@(isBulgarian
+                                                      ? "Индустриални помпи и оборудване за мониторинг"
+                                                      : "Industrial pumps and monitoring equipment")"
                          asp-append-version="true" />
 
                     <span class="project-status status-concept">
-                        Concept
+                        @(isBulgarian ? "Концепция" : "Concept")
                     </span>
 
                 </div>
 
                 <div class="portfolio-content">
 
-                    <h3>Industrial IoT Monitoring</h3>
+                    <h3>
+                        @(isBulgarian
+                                                ? "Индустриален IoT мониторинг"
+                                                : "Industrial IoT Monitoring")
+                    </h3>
 
                     <p>
-                        Remote monitoring of industrial equipment
-                        with IoT data collection, cloud-ready
-                        architecture and analytics.
+                        @(isBulgarian
+                                                ? "Дистанционен мониторинг на индустриално оборудване чрез IoT, събиране и анализ на данни и архитектура, подготвена за облачна интеграция."
+                                                : "Remote monitoring of industrial equipment with IoT data collection, cloud-ready architecture and analytics.")
                     </p>
 
-                    <h4>Technical Highlights</h4>
+                    <h4>
+                        @(isBulgarian
+                                                ? "Технически характеристики"
+                                                : "Technical Highlights")
+                    </h4>
 
                     <div class="project-tags">
-                        <span>IoT Sensors</span>
-                        <span>Remote Monitoring</span>
-                        <span>Analytics</span>
-                        <span>Alerts</span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "IoT сензори"
+                                                        : "IoT Sensors")
+                        </span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "Дистанционен мониторинг"
+                                                        : "Remote Monitoring")
+                        </span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "Анализ на данни"
+                                                        : "Analytics")
+                        </span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "Известия"
+                                                        : "Alerts")
+                        </span>
+
                     </div>
 
                     <a asp-controller="Home"
                        asp-action="Contact"
                        class="portfolio-link">
 
-                        Learn More
+                        @(isBulgarian
+                                                ? "Научете повече"
+                                                : "Learn More")
+
                         <i class="bi bi-arrow-right"></i>
 
                     </a>
@@ -365,34 +508,65 @@
                     <strong>C# / .NET</strong>
 
                     <span class="project-status status-development">
-                        In Development
+                        @(isBulgarian
+                                                ? "В разработка"
+                                                : "In Development")
                     </span>
 
                 </div>
 
                 <div class="portfolio-content">
 
-                    <h3>Custom .NET Software</h3>
+                    <h3>
+                        @(isBulgarian
+                                                ? "Софтуер по поръчка с .NET"
+                                                : "Custom .NET Software")
+                    </h3>
 
                     <p>
-                        Tailored business and industrial software
-                        solutions built with C# and ASP.NET Core.
+                        @(isBulgarian
+                                                ? "Индивидуални бизнес и индустриални софтуерни решения, разработени с C# и ASP.NET Core."
+                                                : "Tailored business and industrial software solutions built with C# and ASP.NET Core.")
                     </p>
 
-                    <h4>Technical Highlights</h4>
+                    <h4>
+                        @(isBulgarian
+                                                ? "Технически характеристики"
+                                                : "Technical Highlights")
+                    </h4>
 
                     <div class="project-tags">
+
                         <span>C# / ASP.NET Core</span>
-                        <span>Web Applications</span>
-                        <span>Databases</span>
-                        <span>APIs</span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "Уеб приложения"
+                                                        : "Web Applications")
+                        </span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "Бази данни"
+                                                        : "Databases")
+                        </span>
+
+                        <span>
+                            @(isBulgarian
+                                                        ? "API интерфейси"
+                                                        : "APIs")
+                        </span>
+
                     </div>
 
                     <a asp-controller="Home"
                        asp-action="Contact"
                        class="portfolio-link">
 
-                        Learn More
+                        @(isBulgarian
+                                                ? "Научете повече"
+                                                : "Learn More")
+
                         <i class="bi bi-arrow-right"></i>
 
                     </a>
@@ -410,15 +584,25 @@
 
             <i class="bi bi-search"></i>
 
-            <h3>No projects found</h3>
+            <h3>
+                @(isBulgarian
+                                ? "Няма намерени проекти"
+                                : "No projects found")
+            </h3>
 
-            <p>Try changing your search or filter selections.</p>
+            <p>
+                @(isBulgarian
+                                ? "Опитайте да промените търсенето или избраните филтри."
+                                : "Try changing your search or filter selections.")
+            </p>
 
             <button type="button"
                     id="resetFilters"
                     class="project-primary-button">
 
-                Reset Filters
+                @(isBulgarian
+                                ? "Изчистване на филтрите"
+                                : "Reset Filters")
 
             </button>
 
@@ -436,11 +620,16 @@
         <div class="contact-banner-content">
 
             <div>
-                <h2>Have a project in mind?</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Имате идея за проект?"
+                                        : "Have a project in mind?")
+                </h2>
 
                 <p>
-                    Discover how automation and software
-                    can improve your business.
+                    @(isBulgarian
+                                        ? "Открийте как автоматизацията и софтуерните решения могат да подобрят вашия бизнес."
+                                        : "Discover how automation and software can improve your business.")
                 </p>
             </div>
 
@@ -449,7 +638,10 @@
                class="btn-primary-custom">
 
                 <i class="bi bi-envelope"></i>
-                Contact Us
+
+                @(isBulgarian
+                                ? "Свържете се с нас"
+                                : "Contact Us")
 
             </a>
 

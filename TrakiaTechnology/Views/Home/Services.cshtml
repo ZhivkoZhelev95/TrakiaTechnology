@@ -1,5 +1,12 @@
-﻿@{
-    ViewData["Title"] = "Our Services";
+﻿@using System.Globalization
+
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian
+        ? "Нашите услуги"
+        : "Our Services";
 }
 
 <!-- SERVICES HERO -->
@@ -7,13 +14,16 @@
 <section class="page-hero services-hero">
     <div class="container">
 
-        <h1>Our Services</h1>
+        <h1>
+            @(isBulgarian ? "Нашите услуги" : "Our Services")
+        </h1>
 
         <div class="section-divider"></div>
 
         <p>
-            Engineering and technology solutions for industrial automation,
-            intelligent monitoring and custom software.
+            @(isBulgarian
+                        ? "Инженерни и технологични решения за индустриална автоматизация, интелигентен мониторинг и разработка на софтуер по поръчка."
+                        : "Engineering and technology solutions for industrial automation, intelligent monitoring and custom software.")
         </p>
 
     </div>
@@ -26,12 +36,18 @@
     <div class="container">
 
         <a asp-controller="Home" asp-action="Index">
-            <i class="bi bi-house-door-fill"></i> Home
+
+            <i class="bi bi-house-door-fill"></i>
+
+            @(isBulgarian ? "Начало" : "Home")
+
         </a>
 
         <i class="bi bi-chevron-right"></i>
 
-        <span>Services</span>
+        <span>
+            @(isBulgarian ? "Услуги" : "Services")
+        </span>
 
     </div>
 </div>
@@ -45,18 +61,16 @@
         <div class="services-heading">
 
             <div>
-                <h2>Proposed Services</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Нашите услуги"
+                                        : "Our Services")
+                </h2>
+
                 <div class="section-divider"></div>
             </div>
 
-            <div class="services-notice">
-                <i class="bi bi-info-circle"></i>
-
-                <span>
-                    These offerings are proposed and will be
-                    provided once formally approved.
-                </span>
-            </div>
+            
 
         </div>
 
@@ -72,19 +86,26 @@
 
                         <div class="service-card-heading">
                             <i class="bi bi-gear-wide-connected"></i>
-                            <h3>Industrial Automation</h3>
+
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Индустриална автоматизация"
+                                                                : "Industrial Automation")
+                            </h3>
                         </div>
 
                         <p>
-                            Design and implementation of automation
-                            solutions to improve efficiency, reliability
-                            and safety in industrial processes.
+                            @(isBulgarian
+                                                        ? "Проектиране и внедряване на решения за автоматизация с цел подобряване на ефективността, надеждността и безопасността на индустриалните процеси."
+                                                        : "Design and implementation of automation solutions to improve efficiency, reliability and safety in industrial processes.")
                         </p>
 
                     </div>
 
                     <img src="~/images/food-industry.jpg"
-                         alt="Industrial processing equipment"
+                         alt="@(isBulgarian
+                                                      ? "Индустриално производствено оборудване"
+                                                      : "Industrial processing equipment")"
                          asp-append-version="true" />
 
                 </article>
@@ -102,19 +123,26 @@
 
                         <div class="service-card-heading">
                             <i class="bi bi-cpu"></i>
-                            <h3>PLC Integration</h3>
+
+                            <h3>
+                                @(isBulgarian
+                                                                ? "PLC интеграция"
+                                                                : "PLC Integration")
+                            </h3>
                         </div>
 
                         <p>
-                            Integration, programming and commissioning
-                            of PLC systems for control, monitoring
-                            and process optimization.
+                            @(isBulgarian
+                                                        ? "Интеграция, програмиране и въвеждане в експлоатация на PLC системи за управление, мониторинг и оптимизация на технологичните процеси."
+                                                        : "Integration, programming and commissioning of PLC systems for control, monitoring and process optimization.")
                         </p>
 
                     </div>
 
                     <img src="~/images/control-systems.jpg"
-                         alt="Industrial PLC control cabinet"
+                         alt="@(isBulgarian
+                                                      ? "Индустриално табло за управление с PLC"
+                                                      : "Industrial PLC control cabinet")"
                          asp-append-version="true" />
 
                 </article>
@@ -132,19 +160,26 @@
 
                         <div class="service-card-heading">
                             <i class="bi bi-broadcast"></i>
-                            <h3>IoT & Remote Monitoring</h3>
+
+                            <h3>
+                                @(isBulgarian
+                                                                ? "IoT и дистанционен мониторинг"
+                                                                : "IoT & Remote Monitoring")
+                            </h3>
                         </div>
 
                         <p>
-                            Connected solutions for real-time data
-                            collection, visualization and remote
-                            monitoring of equipment and processes.
+                            @(isBulgarian
+                                                        ? "Свързани технологични решения за събиране и визуализация на данни в реално време, както и дистанционен мониторинг на оборудване и процеси."
+                                                        : "Connected solutions for real-time data collection, visualization and remote monitoring of equipment and processes.")
                         </p>
 
                     </div>
 
                     <img src="~/images/hero-industrial.jpg"
-                         alt="Industrial monitoring and control equipment"
+                         alt="@(isBulgarian
+                                                      ? "Индустриално оборудване за мониторинг и управление"
+                                                      : "Industrial monitoring and control equipment")"
                          asp-append-version="true" />
 
                 </article>
@@ -162,13 +197,18 @@
 
                         <div class="service-card-heading">
                             <i class="bi bi-code-slash"></i>
-                            <h3>Custom C# / .NET Software</h3>
+
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Софтуер по поръчка с C# / .NET"
+                                                                : "Custom C# / .NET Software")
+                            </h3>
                         </div>
 
                         <p>
-                            Tailored business and industrial applications
-                            using C# and ASP.NET Core, including web,
-                            cloud and integration solutions.
+                            @(isBulgarian
+                                                        ? "Разработка на бизнес и индустриални приложения според индивидуалните изисквания на клиента с C# и ASP.NET Core, включително уеб, облачни и интеграционни решения."
+                                                        : "Tailored business and industrial applications using C# and ASP.NET Core, including web, cloud and integration solutions.")
                         </p>
 
                     </div>
@@ -193,19 +233,26 @@
 
                         <div class="service-card-heading">
                             <i class="bi bi-tools"></i>
-                            <h3>Engineering</h3>
+
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Инженеринг"
+                                                                : "Engineering")
+                            </h3>
                         </div>
 
                         <p>
-                            Engineering support for automation and
-                            control systems, including analysis, design,
-                            configuration and commissioning.
+                            @(isBulgarian
+                                                        ? "Инженерна поддръжка на системи за автоматизация и управление, включително анализ, проектиране, конфигуриране и въвеждане в експлоатация."
+                                                        : "Engineering support for automation and control systems, including analysis, design, configuration and commissioning.")
                         </p>
 
                     </div>
 
                     <img src="~/images/water-treatment.jpg"
-                         alt="Industrial engineering equipment"
+                         alt="@(isBulgarian
+                                                      ? "Индустриално инженерно оборудване"
+                                                      : "Industrial engineering equipment")"
                          asp-append-version="true" />
 
                 </article>
@@ -223,19 +270,26 @@
 
                         <div class="service-card-heading">
                             <i class="bi bi-layers"></i>
-                            <h3>Technology Solutions</h3>
+
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Технологични решения"
+                                                                : "Technology Solutions")
+                            </h3>
                         </div>
 
                         <p>
-                            End-to-end technology solutions combining
-                            automation, software, connectivity and
-                            data to deliver practical, scalable results.
+                            @(isBulgarian
+                                                        ? "Цялостни технологични решения, съчетаващи автоматизация, софтуер, свързаност и данни за постигане на практически резултати с възможност за бъдещо разширяване."
+                                                        : "End-to-end technology solutions combining automation, software, connectivity and data to deliver practical, scalable results.")
                         </p>
 
                     </div>
 
                     <img src="~/images/smart-greenhouse.jpg"
-                         alt="Modern greenhouse technology"
+                         alt="@(isBulgarian
+                                                      ? "Съвременни технологии за оранжерии"
+                                                      : "Modern greenhouse technology")"
                          asp-append-version="true" />
 
                 </article>
@@ -256,11 +310,16 @@
         <div class="contact-banner-content">
 
             <div>
-                <h2>Have a project in mind?</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Имате идея за проект?"
+                                        : "Have a project in mind?")
+                </h2>
 
                 <p>
-                    Let's discuss your requirements and explore
-                    the right solution together.
+                    @(isBulgarian
+                                        ? "Нека обсъдим вашите изисквания и заедно намерим най-подходящото решение."
+                                        : "Let's discuss your requirements and explore the right solution together.")
                 </p>
             </div>
 
@@ -269,7 +328,11 @@
                class="btn-primary-custom">
 
                 <i class="bi bi-envelope"></i>
-                Get in Touch
+
+                @(isBulgarian
+                                ? "Свържете се с нас"
+                                : "Get in Touch")
+
                 <i class="bi bi-chevron-right"></i>
 
             </a>

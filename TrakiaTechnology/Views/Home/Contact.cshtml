@@ -1,7 +1,13 @@
 ﻿@model TrakiaTechnology.Models.ContactViewModel
+@using System.Globalization
 
 @{
-    ViewData["Title"] = "Contact Us";
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian
+        ? "Контакти"
+        : "Contact Us";
 }
 
 <!-- CONTACT HERO -->
@@ -9,13 +15,16 @@
 <section class="page-hero contact-hero">
     <div class="container">
 
-        <h1>Contact Us</h1>
+        <h1>
+            @(isBulgarian ? "Контакти" : "Contact Us")
+        </h1>
 
         <div class="section-divider"></div>
 
         <p>
-            Let's discuss your automation, engineering
-            and software requirements.
+            @(isBulgarian
+                        ? "Нека обсъдим вашите изисквания в областта на автоматизацията, инженеринга и софтуера."
+                        : "Let's discuss your automation, engineering and software requirements.")
         </p>
 
     </div>
@@ -28,12 +37,18 @@
     <div class="container">
 
         <a asp-controller="Home" asp-action="Index">
-            <i class="bi bi-house-door-fill"></i> Home
+
+            <i class="bi bi-house-door-fill"></i>
+
+            @(isBulgarian ? "Начало" : "Home")
+
         </a>
 
         <i class="bi bi-chevron-right"></i>
 
-        <span>Contact</span>
+        <span>
+            @(isBulgarian ? "Контакти" : "Contact")
+        </span>
 
     </div>
 </div>
@@ -52,15 +67,18 @@
 
                 <div class="contact-information">
 
-                    <h2>Get in Touch</h2>
+                    <h2>
+                        @(isBulgarian
+                                                ? "Свържете се с нас"
+                                                : "Get in Touch")
+                    </h2>
 
                     <div class="section-divider"></div>
 
                     <p class="contact-intro">
-                        Whether you are planning a new automation
-                        project, looking for custom software or
-                        exploring technology solutions, we would
-                        be happy to discuss your requirements.
+                        @(isBulgarian
+                                                ? "Независимо дали планирате нов проект за автоматизация, търсите софтуер по поръчка или проучвате технологични решения, ще се радваме да обсъдим вашите изисквания."
+                                                : "Whether you are planning a new automation project, looking for custom software or exploring technology solutions, we would be happy to discuss your requirements.")
                     </p>
 
 
@@ -74,7 +92,11 @@
 
                         <div>
 
-                            <h3>Company</h3>
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Компания"
+                                                                : "Company")
+                            </h3>
 
                             <p>Trakia Technology 2026 Ltd.</p>
 
@@ -95,11 +117,23 @@
 
                         <div>
 
-                            <h3>Registered Office</h3>
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Седалище и адрес на управление"
+                                                                : "Registered Office")
+                            </h3>
 
-                            <p>ul. "12", No. 13</p>
+                            <p>
+                                @(isBulgarian
+                                                                ? "ул. \"12\", № 13"
+                                                                : "ul. \"12\", No. 13")
+                            </p>
 
-                            <p>Mihaylovo 6051, Bulgaria</p>
+                            <p>
+                                @(isBulgarian
+                                                                ? "с. Михайлово 6051, България"
+                                                                : "Mihaylovo 6051, Bulgaria")
+                            </p>
 
                         </div>
 
@@ -116,9 +150,17 @@
 
                         <div>
 
-                            <h3>Email</h3>
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Електронна поща"
+                                                                : "Email")
+                            </h3>
 
-                            <p><a href="mailto:ganev02@gmail.com">ganev02@gmail.com</a></p>
+                            <p>
+                                <a href="mailto:ganev02@gmail.com">
+                                    ganev02@gmail.com
+                                </a>
+                            </p>
 
                         </div>
 
@@ -135,9 +177,17 @@
 
                         <div>
 
-                            <h3>Telephone</h3>
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Телефон"
+                                                                : "Telephone")
+                            </h3>
 
-                            <p><a href="tel:+35942919717">+359 42 919 717</a></p>
+                            <p>
+                                <a href="tel:+35942919717">
+                                    +359 42 919 717
+                                </a>
+                            </p>
 
                         </div>
 
@@ -152,11 +202,23 @@
 
                         <div>
 
-                            <h3>Registered Bulgarian Company</h3>
+                            <h3>
+                                @(isBulgarian
+                                                                ? "Регистрирано българско дружество"
+                                                                : "Registered Bulgarian Company")
+                            </h3>
 
-                            <p>UIC / EIK: 208968638</p>
+                            <p>
+                                @(isBulgarian
+                                                                ? "ЕИК: 208968638"
+                                                                : "UIC / EIK: 208968638")
+                            </p>
 
-                            <p>Established: 20 October 2026</p>
+                            <p>
+                                @(isBulgarian
+                                                                ? "Дата на регистрация: 20 октомври 2026 г."
+                                                                : "Established: 20 October 2026")
+                            </p>
 
                         </div>
 
@@ -173,12 +235,18 @@
 
                 <div class="contact-form-panel">
 
-                    <h2>Send Us a Message</h2>
+                    <h2>
+                        @(isBulgarian
+                                                ? "Изпратете ни съобщение"
+                                                : "Send Us a Message")
+                    </h2>
 
                     <div class="section-divider"></div>
 
                     <p class="contact-intro">
-                        Tell us about your project or inquiry.
+                        @(isBulgarian
+                                                ? "Разкажете ни за вашия проект или запитване."
+                                                : "Tell us about your project or inquiry.")
                     </p>
 
                     @if (TempData["SuccessMessage"] != null)
@@ -205,13 +273,19 @@
 
                                 <label asp-for="FullName"
                                        class="form-label">
-                                    Full Name *
+
+                                    @(isBulgarian
+                                                                        ? "Име и фамилия *"
+                                                                        : "Full Name *")
+
                                 </label>
 
                                 <input asp-for="FullName"
                                        class="form-control"
                                        autocomplete="name"
-                                       placeholder="Your full name" />
+                                       placeholder="@(isBulgarian
+                                                                                  ? "Вашето име и фамилия"
+                                                                                  : "Your full name")" />
 
                                 <span asp-validation-for="FullName"
                                       class="text-danger">
@@ -226,13 +300,19 @@
 
                                 <label asp-for="Email"
                                        class="form-label">
-                                    Email Address *
+
+                                    @(isBulgarian
+                                                                        ? "Имейл адрес *"
+                                                                        : "Email Address *")
+
                                 </label>
 
                                 <input asp-for="Email"
                                        class="form-control"
                                        autocomplete="email"
-                                       placeholder="Your email address" />
+                                       placeholder="@(isBulgarian
+                                                                                  ? "Вашият имейл адрес"
+                                                                                  : "Your email address")" />
 
                                 <span asp-validation-for="Email"
                                       class="text-danger">
@@ -247,13 +327,19 @@
 
                                 <label asp-for="Company"
                                        class="form-label">
-                                    Company
+
+                                    @(isBulgarian
+                                                                        ? "Компания"
+                                                                        : "Company")
+
                                 </label>
 
                                 <input asp-for="Company"
                                        class="form-control"
                                        autocomplete="organization"
-                                       placeholder="Company name" />
+                                       placeholder="@(isBulgarian
+                                                                                  ? "Име на компанията"
+                                                                                  : "Company name")" />
 
                                 <span asp-validation-for="Company"
                                       class="text-danger">
@@ -268,13 +354,19 @@
 
                                 <label asp-for="Phone"
                                        class="form-label">
-                                    Phone Number
+
+                                    @(isBulgarian
+                                                                        ? "Телефонен номер"
+                                                                        : "Phone Number")
+
                                 </label>
 
                                 <input asp-for="Phone"
                                        class="form-control"
                                        autocomplete="tel"
-                                       placeholder="Your phone number" />
+                                       placeholder="@(isBulgarian
+                                                                                  ? "Вашият телефонен номер"
+                                                                                  : "Your phone number")" />
 
                                 <span asp-validation-for="Phone"
                                       class="text-danger">
@@ -289,42 +381,62 @@
 
                                 <label asp-for="Subject"
                                        class="form-label">
-                                    Subject *
+
+                                    @(isBulgarian
+                                                                        ? "Тема *"
+                                                                        : "Subject *")
+
                                 </label>
 
                                 <select asp-for="Subject"
                                         class="form-select">
 
                                     <option value="">
-                                        Select a subject
+                                        @(isBulgarian
+                                                                                ? "Изберете тема"
+                                                                                : "Select a subject")
                                     </option>
 
                                     <option value="Industrial Automation">
-                                        Industrial Automation
+                                        @(isBulgarian
+                                                                                ? "Индустриална автоматизация"
+                                                                                : "Industrial Automation")
                                     </option>
 
                                     <option value="PLC Integration">
-                                        PLC Integration
+                                        @(isBulgarian
+                                                                                ? "PLC интеграция"
+                                                                                : "PLC Integration")
                                     </option>
 
                                     <option value="IoT and Remote Monitoring">
-                                        IoT & Remote Monitoring
+                                        @(isBulgarian
+                                                                                ? "IoT и дистанционен мониторинг"
+                                                                                : "IoT & Remote Monitoring")
                                     </option>
 
                                     <option value="Software Development">
-                                        Software Development
+                                        @(isBulgarian
+                                                                                ? "Разработка на софтуер"
+                                                                                : "Software Development")
                                     </option>
 
                                     <option value="Smart Greenhouse">
-                                        Smart Greenhouse
+                                        @(isBulgarian
+                                                                                ? "Интелигентни оранжерии"
+                                                                                : "Smart Greenhouse")
                                     </option>
 
                                     <option value="Engineering">
-                                        Engineering
+                                        @(isBulgarian
+                                                                                ? "Инженеринг"
+                                                                                : "Engineering")
                                     </option>
 
                                     <option value="Other">
-                                        Other Inquiry
+                                        @(isBulgarian
+                                                                                ? "Друго запитване"
+                                                                                : "Other Inquiry")
                                     </option>
 
                                 </select>
@@ -342,13 +454,19 @@
 
                                 <label asp-for="Message"
                                        class="form-label">
-                                    Message *
+
+                                    @(isBulgarian
+                                                                        ? "Съобщение *"
+                                                                        : "Message *")
+
                                 </label>
 
                                 <textarea asp-for="Message"
                                           class="form-control"
                                           rows="5"
-                                          placeholder="Tell us about your project or inquiry...">
+                                          placeholder="@(isBulgarian
+                                                                                        ? "Разкажете ни за вашия проект или запитване..."
+                                                                                        : "Tell us about your project or inquiry...")">
                                 </textarea>
 
                                 <span asp-validation-for="Message"
@@ -364,14 +482,20 @@
 
                                 <div class="contact-form-bottom">
 
-                                    <span>* Required fields</span>
+                                    <span>
+                                        @(isBulgarian
+                                                                                ? "* Задължителни полета"
+                                                                                : "* Required fields")
+                                    </span>
 
                                     <button type="submit"
                                             class="contact-submit-button">
 
                                         <i class="bi bi-send-fill"></i>
 
-                                        Send Message
+                                        @(isBulgarian
+                                                                                ? "Изпрати съобщение"
+                                                                                : "Send Message")
 
                                     </button>
 
@@ -404,11 +528,16 @@
 
             <div>
 
-                <h2>Based in Bulgaria</h2>
+                <h2>
+                    @(isBulgarian
+                                        ? "Базирани в България"
+                                        : "Based in Bulgaria")
+                </h2>
 
                 <p>
-                    Focused on industrial automation,
-                    engineering and modern technology solutions.
+                    @(isBulgarian
+                                        ? "Специализирани в индустриалната автоматизация, инженеринга и съвременните технологични решения."
+                                        : "Focused on industrial automation, engineering and modern technology solutions.")
                 </p>
 
             </div>
@@ -420,7 +549,9 @@
 
                 <i class="bi bi-geo-alt"></i>
 
-                View Area on Map
+                @(isBulgarian
+                                ? "Вижте района на картата"
+                                : "View Area on Map")
 
             </a>
 

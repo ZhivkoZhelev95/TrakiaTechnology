@@ -1,6 +1,414 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
-}
-<h1>@ViewData["Title"]</h1>
+﻿@using System.Globalization
 
-<p>Use this page to detail your site's privacy policy.</p>
+@{
+    bool isBulgarian = CultureInfo.CurrentUICulture
+        .TwoLetterISOLanguageName == "bg";
+
+    ViewData["Title"] = isBulgarian
+        ? "Политика за поверителност"
+        : "Privacy Policy";
+}
+
+<section class="page-hero">
+    <div class="container">
+
+        <h1>@ViewData["Title"]</h1>
+
+        <div class="section-divider"></div>
+
+        <p>
+            @(isBulgarian
+                ? "Защита на вашите лични данни и поверителност."
+                : "Protecting your personal data and privacy.")
+        </p>
+
+    </div>
+</section>
+
+
+<div class="page-breadcrumb">
+    <div class="container">
+
+        <a asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house-door-fill"></i>
+            @(isBulgarian ? "Начало" : "Home")
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>@ViewData["Title"]</span>
+
+    </div>
+</div>
+
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+                @if (isBulgarian)
+                {
+                    <h2>1. Администратор на лични данни</h2>
+
+                    <p>
+                        Администратор на личните данни,
+                        обработвани чрез този уебсайт, е
+                        Тракия Текнолъджи 2026 ЕООД.
+                    </p>
+
+                    <p>
+                        ЕИК: 208968638<br />
+                        Адрес: ул. "12", № 13,
+                        с. Михайлово 6051, България<br />
+                        Имейл:
+                        <a href="mailto:ganev02@gmail.com">
+                            ganev02@gmail.com
+                        </a>
+                    </p>
+
+                    <h2 class="mt-4">
+                        2. Какви лични данни събираме
+                    </h2>
+
+                    <p>
+                        При използване на контактната форма
+                        можем да обработваме следните данни:
+                    </p>
+
+                    <ul>
+                        <li>Име и фамилия</li>
+                        <li>Имейл адрес</li>
+                        <li>Име на компанията, ако е предоставено</li>
+                        <li>Телефонен номер, ако е предоставен</li>
+                        <li>Тема и съдържание на запитването</li>
+                    </ul>
+
+                    <p>
+                        Технически данни, включително IP адрес,
+                        могат да бъдат обработвани за осигуряване
+                        на сигурността на уебсайта и предотвратяване
+                        на злоупотреби.
+                    </p>
+
+                    <h2 class="mt-4">
+                        3. Цели и правно основание
+                    </h2>
+
+                    <p>
+                        Обработваме предоставените данни за:
+                    </p>
+
+                    <ul>
+                        <li>Отговаряне на запитвания</li>
+                        <li>Комуникация с потенциални клиенти</li>
+                        <li>Обсъждане на проекти и услуги</li>
+                        <li>Защита на уебсайта от злоупотреби</li>
+                    </ul>
+
+                    <p>
+                        Правното основание за обработването е
+                        предприемането на преддоговорни действия
+                        по ваше искане или нашият легитимен интерес
+                        за осъществяване на бизнес комуникация
+                        и защита на уебсайта.
+                    </p>
+
+                    <h2 class="mt-4">4. Бисквитки</h2>
+
+                    <p>
+                        Уебсайтът използва функционални бисквитки
+                        за запазване на предпочитания език
+                        и за защита на контактната форма.
+                    </p>
+
+                    <p>
+                        Можете да управлявате или изтривате
+                        бисквитките чрез настройките на вашия браузър.
+                    </p>
+
+                    <h2 class="mt-4">
+                        5. Доставчици на външни услуги
+                    </h2>
+
+                    <p>
+                        За функционирането на уебсайта
+                        използваме външни доставчици,
+                        включително:
+                    </p>
+
+                    <ul>
+                        <li>Render – хостинг на уебсайта</li>
+                        <li>Resend – изпращане на електронни съобщения</li>
+                        <li>Google Gmail – получаване на запитвания</li>
+                        <li>Cloudflare – управление на домейна и DNS</li>
+                    </ul>
+
+                    <p>
+                        Тези доставчици могат да обработват
+                        лични или технически данни в рамките
+                        на предоставяните от тях услуги.
+                    </p>
+
+                    <h2 class="mt-4">
+                        6. Съхранение на данните
+                    </h2>
+
+                    <p>
+                        Личните данни се съхраняват за периода,
+                        необходим за обработване на запитването,
+                        последваща комуникация и изпълнение
+                        на приложимите законови задължения.
+                    </p>
+
+                    <h2 class="mt-4">
+                        7. Вашите права
+                    </h2>
+
+                    <p>
+                        Съгласно Общия регламент относно
+                        защитата на данните (GDPR), при
+                        приложимите условия имате право на:
+                    </p>
+
+                    <ul>
+                        <li>Достъп до личните ви данни</li>
+                        <li>Коригиране на неточни данни</li>
+                        <li>Изтриване на лични данни</li>
+                        <li>Ограничаване на обработването</li>
+                        <li>Възражение срещу обработването</li>
+                        <li>Преносимост на данните</li>
+                        <li>Подаване на жалба до надзорен орган</li>
+                    </ul>
+
+                    <p>
+                        Можете да подадете жалба до Комисията
+                        за защита на личните данни:
+                        <a href="https://cpdp.bg/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            cpdp.bg
+                        </a>.
+                    </p>
+
+                    <h2 class="mt-4">
+                        8. Сигурност
+                    </h2>
+
+                    <p>
+                        Прилагаме подходящи технически и
+                        организационни мерки за защита на
+                        личните данни от неоторизиран достъп,
+                        загуба или злоупотреба.
+                    </p>
+
+                    <h2 class="mt-4">
+                        9. Промени в политиката
+                    </h2>
+
+                    <p>
+                        Настоящата политика може да бъде
+                        актуализирана при промени в уебсайта,
+                        предоставяните услуги или приложимото
+                        законодателство.
+                    </p>
+
+                    <h2 class="mt-4">
+                        10. Контакти
+                    </h2>
+
+                    <p>
+                        За въпроси относно обработването на
+                        личните ви данни можете да се свържете
+                        с нас на:
+                        <a href="mailto:ganev02@gmail.com">
+                            ganev02@gmail.com
+                        </a>.
+                    </p>
+                }
+                else
+                {
+                    <h2>1. Data Controller</h2>
+
+                    <p>
+                        The controller responsible for personal
+                        data processed through this website is
+                        Trakia Technology 2026 Ltd.
+                    </p>
+
+                    <p>
+                        UIC / EIK: 208968638<br />
+                        Address: ul. "12", No. 13,
+                        Mihaylovo 6051, Bulgaria<br />
+                        Email:
+                        <a href="mailto:ganev02@gmail.com">
+                            ganev02@gmail.com
+                        </a>
+                    </p>
+
+                    <h2 class="mt-4">
+                        2. Personal Data We Collect
+                    </h2>
+
+                    <p>
+                        When you use our contact form,
+                        we may process the following information:
+                    </p>
+
+                    <ul>
+                        <li>Full name</li>
+                        <li>Email address</li>
+                        <li>Company name, if provided</li>
+                        <li>Telephone number, if provided</li>
+                        <li>Subject and message content</li>
+                    </ul>
+
+                    <p>
+                        Technical information, including IP
+                        addresses, may be processed to maintain
+                        website security and prevent abuse.
+                    </p>
+
+                    <h2 class="mt-4">
+                        3. Purpose and Legal Basis
+                    </h2>
+
+                    <p>
+                        We process the information provided to:
+                    </p>
+
+                    <ul>
+                        <li>Respond to inquiries</li>
+                        <li>Communicate with potential clients</li>
+                        <li>Discuss projects and services</li>
+                        <li>Protect the website against abuse</li>
+                    </ul>
+
+                    <p>
+                        The legal basis for processing is taking
+                        steps prior to entering into a contract
+                        at your request or our legitimate
+                        interests in conducting business
+                        communications and protecting the website.
+                    </p>
+
+                    <h2 class="mt-4">4. Cookies</h2>
+
+                    <p>
+                        This website uses functional cookies
+                        to remember your preferred language
+                        and protect the contact form.
+                    </p>
+
+                    <p>
+                        You can manage or delete cookies
+                        through your browser settings.
+                    </p>
+
+                    <h2 class="mt-4">
+                        5. Third-Party Service Providers
+                    </h2>
+
+                    <p>
+                        We use external service providers
+                        to operate this website, including:
+                    </p>
+
+                    <ul>
+                        <li>Render – website hosting</li>
+                        <li>Resend – email delivery</li>
+                        <li>Google Gmail – receiving inquiries</li>
+                        <li>Cloudflare – domain and DNS management</li>
+                    </ul>
+
+                    <p>
+                        These providers may process personal
+                        or technical information as part of
+                        the services they provide.
+                    </p>
+
+                    <h2 class="mt-4">
+                        6. Data Retention
+                    </h2>
+
+                    <p>
+                        Personal data is retained for the
+                        period necessary to process inquiries,
+                        conduct follow-up communications
+                        and comply with applicable legal
+                        obligations.
+                    </p>
+
+                    <h2 class="mt-4">
+                        7. Your Rights
+                    </h2>
+
+                    <p>
+                        Under the General Data Protection
+                        Regulation (GDPR), subject to applicable
+                        conditions, you have the right to:
+                    </p>
+
+                    <ul>
+                        <li>Access your personal data</li>
+                        <li>Correct inaccurate information</li>
+                        <li>Request deletion of personal data</li>
+                        <li>Restrict processing</li>
+                        <li>Object to processing</li>
+                        <li>Data portability</li>
+                        <li>Lodge a complaint with a supervisory authority</li>
+                    </ul>
+
+                    <p>
+                        You may lodge a complaint with the
+                        Bulgarian Commission for Personal
+                        Data Protection:
+                        <a href="https://cpdp.bg/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            cpdp.bg
+                        </a>.
+                    </p>
+
+                    <h2 class="mt-4">
+                        8. Security
+                    </h2>
+
+                    <p>
+                        We apply appropriate technical and
+                        organizational measures to protect
+                        personal information against
+                        unauthorized access, loss or misuse.
+                    </p>
+
+                    <h2 class="mt-4">
+                        9. Changes to This Policy
+                    </h2>
+
+                    <p>
+                        This policy may be updated to reflect
+                        changes to the website, our services
+                        or applicable legislation.
+                    </p>
+
+                    <h2 class="mt-4">
+                        10. Contact
+                    </h2>
+
+                    <p>
+                        For questions regarding the processing
+                        of your personal data, please contact:
+                        <a href="mailto:ganev02@gmail.com">
+                            ganev02@gmail.com
+                        </a>.
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
